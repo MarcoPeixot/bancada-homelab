@@ -1,0 +1,86 @@
+/* Cores, letras e botões que valem para o site inteiro. */
+:root {
+  color-scheme: light;
+  --azul: #0d4a96;
+  --fundo: #0a3a78;
+  --tinta: #0e1c2f;
+  --papel: #fff;
+  --cinza: #5a6779;
+  --linha: #d3dbe5;
+  --claro: #edf2f8;
+  --amarelo: #ffd21f;
+  --erro: #b3261e;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: radial-gradient(120% 90% at 60% 35%, #3f8be0 0, #1a62b8 45%, var(--fundo) 100%) fixed;
+  color: var(--tinta);
+  font:
+    16px/1.5 Saira,
+    'Segoe UI',
+    system-ui,
+    sans-serif;
+  overflow: hidden;
+}
+h1,
+h2,
+h3,
+.preco,
+.valor {
+  font-family: 'Saira Semi Condensed', 'Arial Narrow', sans-serif;
+  font-weight: 700;
+  line-height: 1.08;
+  margin: 0;
+  text-wrap: balance;
+}
+p {
+  margin: 0;
+}
+button {
+  font:
+    600 16px/1.2 Saira,
+    system-ui,
+    sans-serif;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  background: var(--claro);
+}
+button:hover {
+  background: #dfe8f3;
+}
+.liga {
+  background: var(--amarelo);
+  color: #14171c;
+}
+.liga:hover {
+  background: #ffe064;
+}
+.liga:disabled {
+  background: var(--linha);
+  color: var(--cinza);
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #14171c;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
+#veredito {
+  outline: 0;
+  box-shadow: none;
+}
+[hidden] {
+  display: none !important;
+}

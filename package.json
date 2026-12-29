@@ -1,0 +1,17 @@
+{
+  "name": "bancada-homelab",
+  "version": "1.0.0",
+  "description": "Simulador 3D de montagem de computadores e de Linux, direto no navegador.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "test": "node --test && node --import ./testes/ingles.js --test",
+    "format": "npx prettier@3.10.1 --write .",
+    "format:check": "npx prettier@3.10.1 --check ."
+  }
+}
