@@ -1,0 +1,252 @@
+// Trilhas e objetivos das trilhas de montagem.
+import { diz } from '../idioma.js';
+
+export const TRILHAS = {
+  jogos: [
+    diz('Jogos'),
+    diz('Monte um PC para jogar e sinta a diferença entre 30, 60 e 120 quadros por segundo.'),
+  ],
+  ia: [
+    diz('IA local'),
+    diz('Rode modelos de linguagem na sua própria máquina, sem mandar nada para fora.'),
+  ],
+  casa: [
+    'On-premise',
+    diz('Servidores que ficam com você: site, nuvem pessoal e o servidor de uma empresa.'),
+  ],
+  mini: [
+    diz('Mini PC e Mac'),
+    diz(
+      'Homelab que cabe na mão: mini PCs de escritório e o Mac mini. Gastam pouca luz e ficam ligados o dia inteiro.',
+    ),
+  ],
+  hardware: [
+    'Hardware',
+    diz('Reconheça peças, encaixes e cabos, e descubra por que um computador parou.'),
+  ],
+  nuvem: [
+    diz('Nuvem'),
+    diz('Alugue uma máquina em um data center, acesse por SSH e cuide da conta no fim do mês.'),
+  ],
+  aws: [
+    'AWS',
+    diz(
+      'S3, Lambda, DynamoDB e filas em uma AWS simulada, sem conta e sem cobrança. Já abre no terminal: não precisa montar nada.',
+    ),
+  ],
+  cluster: [
+    'Cluster',
+    diz(
+      'Vários computadores trabalhando como um só: Slurm e MPI, Kubernetes e IA dividida entre máquinas.',
+    ),
+  ],
+  conserto: [
+    diz('Conserto'),
+    diz('O servidor já existe e algo quebrou. Investigue pelo terminal e coloque de volta no ar.'),
+  ],
+};
+
+// pronta: uma montagem que cumpre o objetivo. docker: o modo de fábrica dos objetivos que dá para
+// fazer com ou sem contêineres
+export const MISSOES = [
+  {
+    id: 'j1080',
+    pronta: 'b550m r5600g box d4-16 sata g3060 f450',
+    trilha: 'jogos',
+    nome: diz('Primeiro PC gamer'),
+    resumo: diz('Jogo de mundo aberto em 1080p, com folga para ficar fluido.'),
+    orcamento: 5500,
+    ram: 16,
+    ssd: true,
+    tela: '1080p',
+    fps: 60,
+  },
+  {
+    id: 'j1440',
+    pronta: 'b650 r7600 box d5-32 nvme rx9070xt f850',
+    trilha: 'jogos',
+    nome: diz('Jogar em 1440p'),
+    resumo: diz('Mais resolução e 100 quadros por segundo. A placa de vídeo passa a mandar.'),
+    orcamento: 11500,
+    ram: 32,
+    ssd: true,
+    tela: '1440p',
+    fps: 100,
+  },
+  {
+    id: 'j4k',
+    pronta: 'b650 r7800x3d torre d5-32 sata g5090 f1200',
+    trilha: 'jogos',
+    nome: diz('4K sem concessões'),
+    resumo: diz('Quatro vezes mais pontos que 1080p, com tudo no máximo.'),
+    orcamento: 28000,
+    ram: 32,
+    ssd: true,
+    tela: '4K',
+    fps: 100,
+  },
+
+  {
+    id: 'ia8',
+    docker: false,
+    pronta: 'b550m r5600g box d4-16 sata g3060 f450',
+    trilha: 'ia',
+    nome: diz('IA local de entrada'),
+    resumo: diz('Um assistente de 8 bilhões de parâmetros, do tipo que cabe em uma placa comum.'),
+    orcamento: 5500,
+    ram: 16,
+    modelo: 'm8',
+    tps: 20,
+  },
+  {
+    id: 'ia32',
+    docker: false,
+    pronta: 'b650 r7600 box d5-32 nvme g3090 f850',
+    trilha: 'ia',
+    nome: diz('IA local séria'),
+    resumo: diz('Um modelo de 32 bilhões de parâmetros. A VRAM vira o centro do projeto.'),
+    orcamento: 10500,
+    ram: 32,
+    modelo: 'm32',
+    tps: 15,
+  },
+  {
+    id: 'ia70',
+    docker: false,
+    pronta: 'x670e r7600 box d5-32 nvme g3090 g3090 f1200',
+    trilha: 'ia',
+    nome: diz('IA local pesada'),
+    resumo: diz('Um modelo de 70 bilhões de parâmetros. Nenhuma placa desta loja aguenta sozinha.'),
+    orcamento: 20000,
+    ram: 32,
+    modelo: 'm70',
+    tps: 10,
+  },
+
+  {
+    id: 'site',
+    docker: false,
+    pronta: 'b550m r5600g box d4-16 sata f450',
+    trilha: 'casa',
+    nome: diz('Site pequeno'),
+    resumo: diz('Servidor web com banco de dados. Não precisa de placa de vídeo.'),
+    orcamento: 3000,
+    ram: 16,
+    ssd: true,
+  },
+  {
+    id: 'nas',
+    docker: true,
+    pronta: 'b550m r5600g box d4-16 sata hdd hdd f450',
+    trilha: 'casa',
+    nome: diz('Nuvem pessoal'),
+    resumo: diz(
+      'O seu próprio iCloud: fotos e arquivos em dois discos espelhados, para não perder nada se um queimar.',
+    ),
+    orcamento: 4500,
+    ram: 16,
+    ssd: true,
+    raid: 4,
+  },
+  {
+    id: 'empresa',
+    docker: true,
+    pronta: 'b650 r7950x torre d5-64 nvme hdd hdd f450',
+    trilha: 'casa',
+    nome: diz('Servidor de empresa'),
+    resumo: diz(
+      'Arquivos, banco de dados e outros serviços para a equipe, com backup automático e firewall.',
+    ),
+    orcamento: 10000,
+    ram: 64,
+    ssd: true,
+    raid: 4,
+    nucleos: 16,
+  },
+
+  {
+    id: 'lab',
+    pronta: 'm3080 so4-16 nvme',
+    trilha: 'mini',
+    nome: diz('Homelab em um mini PC'),
+    resumo: diz(
+      'Um computador de escritório usado vira servidor: painel, cofre de senhas e monitor, sem subir a conta de luz.',
+    ),
+    orcamento: 3500,
+    ram: 16,
+    ssd: true,
+    watts: 65,
+  },
+  {
+    id: 'macia',
+    trilha: 'mini',
+    mac: true,
+    nome: diz('Mac mini com IA'),
+    resumo: diz(
+      'O Ollama direto no macOS. A memória do Mac serve de VRAM, então escolha pensando no modelo.',
+    ),
+    orcamento: 16000,
+    ram: 24,
+    modelo: 'm8',
+    tps: 18,
+  },
+  {
+    id: 'macia32',
+    trilha: 'mini',
+    mac: true,
+    nome: diz('Mac mini com IA grande'),
+    resumo: diz(
+      'Um modelo de 32 bilhões de parâmetros em uma caixa de 13 cm. Quanto de memória ele pede?',
+    ),
+    orcamento: 30000,
+    ram: 24,
+    modelo: 'm32',
+    tps: 8,
+  },
+  {
+    id: 'macdocker',
+    trilha: 'mini',
+    mac: true,
+    nome: diz('Docker no Mac mini'),
+    resumo: diz(
+      'No Mac, o Docker precisa do Docker Desktop, que liga um Linux escondido. Suba um site e entenda a diferença.',
+    ),
+    orcamento: 14000,
+    ram: 16,
+  },
+
+  {
+    id: 'nsite',
+    docker: false,
+    trilha: 'nuvem',
+    nome: diz('Site na nuvem'),
+    resumo: diz('Uma máquina virtual no ar o mês inteiro, perto de quem acessa do Brasil.'),
+    mes: 260,
+    ram: 4,
+    latencia: 50,
+    portas: [22, 80],
+  },
+  {
+    id: 'nia',
+    docker: false,
+    trilha: 'nuvem',
+    nome: diz('IA na nuvem'),
+    resumo: diz('Um modelo de 32 bilhões de parâmetros em uma GPU alugada por hora.'),
+    mes: 1800,
+    ram: 32,
+    portas: [22],
+    modelo: 'm32',
+    tps: 15,
+    disco: 40,
+  },
+
+  {
+    id: 'livre',
+    pronta: 'b550m r5600g box d4-16 sata f450',
+    trilha: 'livre',
+    nome: diz('Montagem livre'),
+    resumo: diz('Sem objetivo e sem orçamento.'),
+    orcamento: Infinity,
+    ram: 0,
+  },
+];

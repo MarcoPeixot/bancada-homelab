@@ -1,0 +1,108 @@
+Avisos de terceiros / Third-party notices
+=========================================
+
+A licença MIT do arquivo LICENSE vale para o código próprio deste projeto.
+O que está abaixo pertence a outras pessoas e segue a licença delas.
+
+The MIT license in LICENSE covers this project's own code. Everything below
+belongs to others and follows their licenses.
+
+
+1. Copiado para este repositório / Included in this repository
+--------------------------------------------------------------
+
+Logos em texto do Ubuntu, Debian, Fedora, Arch Linux e Rocky Linux, em
+src/linux/sistema/distros.js, encurtados a partir do neofetch e do fastfetch.
+
+Text logos of Ubuntu, Debian, Fedora, Arch Linux and Rocky Linux, in
+src/linux/sistema/distros.js, shortened from neofetch and fastfetch.
+
+  neofetch   https://github.com/dylanaraps/neofetch
+             Copyright (c) 2015-2021 Dylan Araps
+  fastfetch  https://github.com/fastfetch-cli/fastfetch
+             Copyright (c) 2021-2023 Linus Dierheimer
+             Copyright (c) 2022-2026 Carter Li
+
+The MIT License (MIT)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+O sorteio em src/python/modulos/apoio.js segue o mulberry32, de Tommy Ettinger,
+em domínio público (CC0).
+The generator in src/python/modulos/apoio.js follows mulberry32, by Tommy
+Ettinger, in the public domain (CC0).
+https://gist.github.com/tommyettinger/46a874533244883189143505d203312c
+
+
+2. Carregado de fora quando a página abre / Loaded when the page opens
+----------------------------------------------------------------------
+
+Nada desta parte é copiado para o repositório.
+Nothing in this section is copied into the repository.
+
+  three.js 0.187.0, com OrbitControls, RoundedBoxGeometry e BufferGeometryUtils
+      cdn.jsdelivr.net
+      MIT, Copyright (c) 2010-2026 three.js authors
+      https://github.com/mrdoob/three.js/blob/r187/LICENSE
+
+  Fontes / Fonts, fonts.googleapis.com e fonts.gstatic.com:
+
+  Patrick Hand
+      SIL Open Font License 1.1, Copyright (c) 2010-2012 Patrick Wagesreiter
+      https://github.com/google/fonts/blob/main/ofl/patrickhand/OFL.txt
+  Saira
+      SIL Open Font License 1.1, Copyright 2020 The Saira Project Authors
+      https://github.com/google/fonts/blob/main/ofl/saira/OFL.txt
+  Saira Semi Condensed
+      SIL Open Font License 1.1, Copyright 2016 The Saira Project Authors,
+      Reserved Font Name "Saira"
+      https://github.com/google/fonts/blob/main/ofl/sairasemicondensed/OFL.txt
+  Source Code Pro
+      SIL Open Font License 1.1, Copyright 2010, 2012 Adobe Systems
+      Incorporated, Reserved Font Name "Source"
+      https://github.com/google/fonts/blob/main/ofl/sourcecodepro/OFL.txt
+  Ubuntu Sans Mono
+      Ubuntu Font Licence 1.0, Copyright 2011, 2022, 2023 Canonical Ltd.
+      https://github.com/google/fonts/blob/main/ufl/ubuntusansmono/LICENCE.txt
+
+  Vercel Web Analytics
+      Só no site hospedado na Vercel, que serve o próprio script.
+      Only on the site hosted by Vercel, which serves its own script.
+
+
+3. Só para desenvolver / Development only
+-----------------------------------------
+
+  Prettier 3.10.1, baixado pelo npx / fetched by npx
+      MIT, Copyright (c) James Long and contributors
+      https://github.com/prettier/prettier/blob/3.10.1/LICENSE
+
+
+4. Marcas e textos imitados / Trademarks and imitated output
+------------------------------------------------------------
+
+Nomes e logos de produtos, empresas e distribuições são marcas dos seus donos e
+aparecem só para identificar o que o simulador ensina. O projeto não tem ligação
+com eles nem apoio deles. Mensagens curtas do terminal imitam a saída de
+programas reais.
+
+Product, company and distribution names and logos are trademarks of their
+owners, used only to identify what the simulator teaches. This project is not
+affiliated with or endorsed by them. Short terminal messages imitate the output
+of real programs.

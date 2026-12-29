@@ -1,0 +1,155 @@
+/* Os dois jogos e a janela de resultado. */
+#partida {
+  position: absolute;
+  inset: 0;
+  background: #0b1626;
+  color: #fff;
+  display: grid;
+  grid-template: minmax(0, 1fr) auto/minmax(0, 1fr);
+}
+#pista {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+#placar {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(6, 14, 28, 0.78);
+  border-radius: 12px;
+  padding: 14px 18px;
+  width: min(300px, calc(100% - 32px));
+  line-height: 1.4;
+}
+#mira-placar {
+  grid-area: 1/1;
+  place-self: start center;
+  margin: 16px;
+  display: flex;
+  gap: 26px;
+  background: rgba(6, 14, 28, 0.78);
+  border-radius: 12px;
+  padding: 10px 22px;
+  font-size: 14px;
+  text-align: center;
+  pointer-events: none;
+}
+#mira-placar b {
+  display: block;
+  font:
+    700 30px/1.05 'Saira Semi Condensed',
+    'Arial Narrow',
+    sans-serif;
+  min-width: 2.2ch;
+}
+#mira-capa {
+  grid-area: 1/1;
+  place-self: center;
+  margin: 16px;
+  width: min(400px, calc(100% - 32px));
+  background: var(--papel);
+  color: var(--tinta);
+  border-radius: 14px;
+  padding: 22px 24px;
+  display: grid;
+  gap: 12px;
+}
+#mira-capa h3 {
+  font-size: 28px;
+}
+#mira-texto span {
+  display: block;
+}
+#pista {
+  grid-area: 1/1;
+}
+#placar .valor {
+  font-size: 56px;
+  line-height: 1;
+}
+#placar p {
+  font-size: 15px;
+  margin-top: 4px;
+}
+#ajustes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: end;
+  padding: 14px 16px;
+}
+#ajustes label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+#ajustes select {
+  background: #fff;
+  color: var(--tinta);
+}
+#ajustes p {
+  flex: 1 1 260px;
+  font-size: 14px;
+  line-height: 1.42;
+  max-width: 64ch;
+}
+#ajustes button {
+  color: var(--tinta);
+}
+
+dialog {
+  border: 0;
+  border-radius: 16px;
+  padding: clamp(18px, 3vw, 32px);
+  width: min(720px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  color: var(--tinta);
+}
+dialog::backdrop {
+  background: rgba(5, 25, 55, 0.6);
+}
+dialog h2 {
+  font-size: 32px;
+}
+dialog h3 {
+  font-size: 20px;
+  margin: 22px 0 8px;
+}
+#conversa {
+  background: var(--claro);
+  border-radius: 12px;
+  padding: 16px;
+  min-height: 178px;
+}
+#conversa b {
+  display: block;
+  margin-bottom: 6px;
+}
+.barra {
+  display: grid;
+  grid-template-columns: 130px 1fr 92px;
+  gap: 2px 12px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.barra .trilho {
+  height: 14px;
+  margin: 0;
+  border-radius: 4px;
+}
+.barra .valor {
+  text-align: right;
+  font-size: 16px;
+}
+.barra small {
+  grid-column: 2/-1;
+  font-size: 14px;
+  color: #3c4a60;
+}
+.nota {
+  font-size: 14px;
+  color: #3c4a60;
+  margin-top: 12px;
+}
