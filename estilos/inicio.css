@@ -79,8 +79,13 @@
   border-radius: 14px;
   padding: clamp(16px, 2.4vw, 28px);
   display: grid;
-  grid-template-rows: auto auto auto auto minmax(0, 1fr) auto;
+  overflow-y: auto;
+  grid-template-rows: auto auto auto auto minmax(120px, 1fr) auto;
   gap: 12px;
+}
+/* a fileira dos minigames é uma linha a mais, antes da lista */
+#opcoes form:has(#minigames:not([hidden])) {
+  grid-template-rows: auto auto auto auto auto minmax(120px, 1fr) auto;
 }
 #opcoes h2 {
   font-size: 32px;
@@ -110,6 +115,24 @@
 #trilhas [aria-selected='true'] {
   background: var(--azul);
   color: #fff;
+}
+/* a segunda fileira: qual dos minigames */
+#minigames {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--claro);
+}
+#minigames button {
+  flex: 1;
+  padding: 8px 10px;
+  background: none;
+}
+#minigames [aria-selected='true'] {
+  background: #fff;
+  color: var(--azul);
+  box-shadow: 0 1px 4px rgba(14, 28, 47, 0.2);
 }
 #trilha-texto {
   color: #34425a;

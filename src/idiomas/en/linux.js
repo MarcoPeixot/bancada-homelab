@@ -658,8 +658,7 @@ example
   'Aqui o programa se chama fastfetch: brew install fastfetch':
     'Here the program is called fastfetch: brew install fastfetch',
   'No Mac: sysctl -n hw.ncpu': 'On a Mac: sysctl -n hw.ncpu',
-  'Os jogos do simulador ficam na trilha de PC para jogos.':
-    "The simulator's games are in the gaming PC track.",
+  'Os jogos do simulador ficam na aba PC gamer.': "The simulator's games are in the Gaming PC tab.",
   'O Homebrew instala tudo com o seu usuário. Tire o sudo da frente.':
     'Homebrew installs everything as your user. Take out the sudo in front.',
   'Use start, stop, restart ou list.': 'Use start, stop, restart or list.',

@@ -1,6 +1,9 @@
 // Trilhas e objetivos das trilhas de montagem.
 import { diz } from '../idioma.js';
 
+/** Trilhas que ficam juntas na aba Minigames, na ordem em que aparecem. */
+export const MINIGAMES = ['clientes', 'conserto', 'hardware'];
+
 export const TRILHAS = {
   clientes: [
     diz('Clientes'),
@@ -9,7 +12,7 @@ export const TRILHAS = {
     ),
   ],
   jogos: [
-    diz('Jogos'),
+    diz('PC gamer'),
     diz('Monte um PC para jogar e sinta a diferença entre 30, 60 e 120 quadros por segundo.'),
   ],
   ia: [

@@ -32,7 +32,7 @@ export default {
   '{0} GB de memória unificada': '{0} GB of unified memory',
   'SSD de {0}': '{0} SSD',
   'Fonte interna': 'Internal power supply',
-  Jogos: 'Games',
+  'PC gamer': 'Gaming PC',
   'Monte um PC para jogar e sinta a diferença entre 30, 60 e 120 quadros por segundo.':
     'Build a gaming PC and feel the difference between 30, 60 and 120 frames per second.',
   'Rode modelos de linguagem na sua própria máquina, sem mandar nada para fora.':

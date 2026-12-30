@@ -108,7 +108,7 @@ const TROCA = {
   newgrp: diz('No Mac não precisa: o Docker Desktop já roda com o seu usuário.'),
   neofetch: diz('Aqui o programa se chama fastfetch: brew install fastfetch'),
   nproc: diz('No Mac: sysctl -n hw.ncpu'),
-  steam: diz('Os jogos do simulador ficam na trilha de PC para jogos.'),
+  steam: diz('Os jogos do simulador ficam na aba PC gamer.'),
 };
 
 // Do que já existe no terminal, o que vale também no Mac.

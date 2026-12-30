@@ -16,7 +16,7 @@ import {
   memoriaGpuMac,
   precoMac,
 } from './regras/mac.js';
-import { MISSOES, TRILHAS } from './regras/missoes.js';
+import { MINIGAMES, MISSOES, TRILHAS } from './regras/missoes.js';
 import {
   autonomia,
   cabosDe,
@@ -1077,12 +1077,15 @@ function mostrarTrilha(t) {
   const marcado = lista.includes(missao)
     ? missao
     : (lista.find(m => !prontos.includes(m.id)) ?? lista[0]);
-  $('trilhas').innerHTML = Object.entries(TRILHAS)
-    .map(
-      ([id, [nome]]) =>
-        `<button type="button" role="tab" id="trilha-${id}" data-trilha="${id}" aria-selected="${id === t}">${nome}</button>`,
-    )
-    .join('');
+  const noGrupo = MINIGAMES.includes(t);
+  const botao = (id, nome, vai, ativa) =>
+    `<button type="button" role="tab" id="trilha-${id}" data-trilha="${vai}" aria-selected="${ativa}">${nome}</button>`;
+  const botoes = ids => ids.map(id => botao(id, TRILHAS[id][0], id, id === t)).join('');
+  $('trilhas').innerHTML =
+    botao('minigames', 'Minigames', noGrupo ? t : MINIGAMES[0], noGrupo) +
+    botoes(Object.keys(TRILHAS).filter(id => !MINIGAMES.includes(id)));
+  $('minigames').innerHTML = botoes(MINIGAMES);
+  $('minigames').hidden = !noGrupo;
   const todos = objetivos.filter(m => m.trilha === t);
   const ja = todos.filter(m => prontos.includes(m.id)).length;
   $('trilha-texto').textContent =
@@ -1185,7 +1188,7 @@ $('continuar').onclick = () => {
   if (d) continuar(d);
 };
 
-$('trilhas').onclick = e => {
+$('trilhas').onclick = $('minigames').onclick = e => {
   const b = e.target.closest('button');
   if (b) {
     mostrarTrilha(b.dataset.trilha);
