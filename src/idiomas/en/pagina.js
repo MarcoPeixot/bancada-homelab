@@ -97,4 +97,5 @@ export default {
   'Letras, números e hífen, começando por letra':
     'Letters, numbers and hyphens, starting with a letter',
   English: 'Português',
+  'Trocar de lugar': 'Switch place',
 };

@@ -36,7 +36,7 @@ export const IMAGENS = {
     mb: 1310,
     porta: 80,
     app: 'nextcloud',
-    tem: ['curl'],
+    tem: ['curl', 'php'],
     cwd: '/var/www/html',
     grava: true,
     arquivos: {

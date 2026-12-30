@@ -15,8 +15,8 @@ export const consumo = m =>
   (m.cpu?.watts ?? 0) +
   gpus(m).reduce((t, g) => t + g.watts, 0);
 
-/** Conta de luz estimada: ligada o mês inteiro a 40% da carga, com o kWh a R$ 0,90. */
-export const energiaMes = m => ((consumo(m) * 0.4 * 24 * 30) / 1000) * 0.9;
+/** Conta de luz estimada: ligada o mês inteiro a 40% da carga, com o kWh a R$ 1. */
+export const energiaMes = m => ((consumo(m) * 0.4 * 24 * 30) / 1000) * 1;
 
 /** Minutos de nobreak com a máquina trabalhando, a 60% do consumo máximo e 85% de eficiência. */
 export const autonomia = m =>

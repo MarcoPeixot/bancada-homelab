@@ -1,14 +1,14 @@
 // Mac mini: chips, opções, preço e a montagem equivalente.
 import { diz } from '../idioma.js';
 
-// ---- Mac mini. Núcleos, memória e banda: ficha da Apple. Só os preços de R$ 10.800 e R$ 19.000 foram divulgados; o que cada opção acrescenta é valor de jogo.
+// ---- Mac mini. Núcleos, memória e banda: ficha da Apple. O preço de partida de cada chip é o da loja da Apple no Brasil em 29/12/2026; o que cada opção acrescenta é estimativa.
 export const MAC_CHIPS = [
   {
     id: 'm6',
     nome: 'M6',
     nucleos: 12,
     gpu: 12,
-    preco: 10800,
+    preco: 10799,
     mems: [16, 24, 32],
     ssds: [256, 512, 1000, 2000],
     banda: gb => (gb > 16 ? 170 : 153),
@@ -20,7 +20,7 @@ export const MAC_CHIPS = [
     nome: 'M5 Pro',
     nucleos: 15,
     gpu: 16,
-    preco: 19000,
+    preco: 18999,
     mems: [24, 48, 64],
     ssds: [512, 1000, 2000, 4000],
     banda: () => 307,
@@ -33,7 +33,7 @@ export const MAC_CHIPS = [
     curto: 'M5 Pro',
     nucleos: 18,
     gpu: 20,
-    preco: 21500,
+    preco: 21399,
     mems: [24, 48, 64],
     ssds: [512, 1000, 2000, 4000],
     banda: () => 307,

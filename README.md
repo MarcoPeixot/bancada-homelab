@@ -8,6 +8,7 @@ Um simulador 3D para aprender a montar computadores e usar Linux, direto no nave
 
 ## O que dá para fazer
 
+- **Atender clientes** que contam o problema com as próprias palavras. Cada pedido ensina uma ferramenta: Docker, Tailscale, tokens por segundo.
 - **Montar** torres, mini PCs, um Mac mini, um rack ou uma máquina na nuvem, com cabos ligados um a um se você quiser.
 - **Usar um terminal Linux** com Ubuntu, Debian, Fedora, Arch, Rocky ou macOS: arquivos, serviços, firewall, `git`, `vim`, `python3`, Docker e Compose.
 - **Rodar IA local** e ver como a VRAM muda a velocidade da resposta.
@@ -16,7 +17,7 @@ Um simulador 3D para aprender a montar computadores e usar Linux, direto no nave
 - **Consertar** servidores e computadores quebrados, investigando pelo terminal ou pelas peças.
 - **Ler o caderno**, com os conceitos explicados e ilustrados. Cada página abre mais detalhes e leva até a fonte.
 
-Tudo é simulado na página: nenhum comando sai do navegador. Os preços e as velocidades são estimativas do simulador. O [FONTES.md](FONTES.md) lista de onde vêm as informações e o que ainda está sem referência.
+Tudo é simulado na página: nenhum comando sai do navegador. Os preços são de referência, vistos em dezembro de 2026, com o link da loja em cada peça. As velocidades são estimativas. O [FONTES.md](FONTES.md) lista de onde vêm as informações e o que ainda está sem referência.
 
 ## Como executar
 

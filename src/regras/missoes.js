@@ -2,6 +2,12 @@
 import { diz } from '../idioma.js';
 
 export const TRILHAS = {
+  clientes: [
+    diz('Clientes'),
+    diz(
+      'Cada pessoa conta o problema dela com as próprias palavras. Descubra que máquina resolve, monte dentro do orçamento e aprenda uma novidade por pedido.',
+    ),
+  ],
   jogos: [
     diz('Jogos'),
     diz('Monte um PC para jogar e sinta a diferença entre 30, 60 e 120 quadros por segundo.'),
@@ -48,14 +54,134 @@ export const TRILHAS = {
 
 // pronta: uma montagem que cumpre o objetivo. docker: o modo de fábrica dos objetivos que dá para
 // fazer com ou sem contêineres
+// Clientes: roteiro é o objetivo que empresta os passos do terminal. ensina é a novidade do pedido, com
+// a página do caderno que a explica. fora: o servidor também precisa abrir longe de casa
 export const MISSOES = [
+  {
+    id: 'cpadaria',
+    cliente: 'Lia',
+    roteiro: 'site',
+    docker: true,
+    pronta: 'b550m r5600g box d4-16 sata f450',
+    trilha: 'clientes',
+    nome: diz('O cardápio da padaria'),
+    resumo: diz(
+      '“Quero o cardápio no ar, para o bairro abrir no celular. E se o computador queimar, quero passar tudo para outro sem refazer nada.” Lia, da padaria.',
+    ),
+    fim: diz('“Abri no celular e apareceu na hora. Já mandei no grupo do bairro!” Lia'),
+    ensina: {
+      nome: 'Docker',
+      pagina: 'conteiner',
+      texto: diz(
+        'Ele guarda o programa e tudo o que ele precisa em um pacote, a imagem. O pacote roda igual em qualquer máquina: se esta queimar, o mesmo site sobe em outra.',
+      ),
+    },
+    orcamento: 5000,
+    ram: 16,
+    ssd: true,
+  },
+  {
+    id: 'cluz',
+    cliente: 'Rui',
+    roteiro: 'lab',
+    pronta: 'm3080 so4-16 nvme1',
+    trilha: 'clientes',
+    nome: diz('Ligado o dia inteiro'),
+    resumo: diz(
+      '“Quero guardar as senhas da oficina e saber quando algo sai do ar. Só que a conta de luz já está alta, e o lugar é uma prateleira.” Rui, da oficina.',
+    ),
+    fim: diz('“Nem ouço ele ligado. E ninguém mais anota senha em papel.” Rui'),
+    ensina: {
+      nome: 'Docker Compose',
+      pagina: 'conteiner',
+      texto: diz(
+        'Em vez de decorar um comando comprido por programa, você descreve todos em um arquivo só. Um comando sobe tudo, e o arquivo serve de receita para a próxima máquina.',
+      ),
+    },
+    orcamento: 4200,
+    ram: 16,
+    ssd: true,
+    watts: 65,
+  },
+  {
+    id: 'cjogo',
+    cliente: 'Caio',
+    pronta: 'b550m r5700x box d4-16 sata g5070 f650',
+    trilha: 'clientes',
+    nome: diz('O monitor novo do Caio'),
+    resumo: diz(
+      '“Comprei um monitor de 1440p e o jogo engasga. Quero tudo bonito e liso, mas não me venda peça à toa.” Caio, que joga toda noite.',
+    ),
+    fim: diz('“Nossa, ficou liso. E ainda sobrou para o jogo!” Caio'),
+    ensina: {
+      nome: diz('Quadros por segundo'),
+      pagina: 'quadros',
+      texto: diz(
+        'É quantas imagens a máquina desenha em um segundo. Resolução maior pesa na placa de vídeo, e o processador põe um teto. A máquina anda no ritmo do mais lento dos dois.',
+      ),
+    },
+    orcamento: 12500,
+    ram: 16,
+    ssd: true,
+    tela: '1440p',
+    fps: 100,
+  },
+  {
+    id: 'cfotos',
+    cliente: 'Téo',
+    roteiro: 'nas',
+    docker: true,
+    fora: true,
+    pronta: 'b550m r5600g box d4-16 sata hdd hdd f450',
+    trilha: 'clientes',
+    nome: diz('Quinze anos de fotos'),
+    resumo: diz(
+      '“Quero ver minhas fotos fora de casa sem pagar iCloud. São uns 3 TB, e não posso perder nenhuma, nem se um disco queimar.” Téo, que viaja muito.',
+    ),
+    fim: diz('“Abri o álbum da rodoviária, no 4G. E estão na minha casa!” Téo'),
+    ensina: {
+      nome: 'Tailscale',
+      pagina: 'tailscale',
+      texto: diz(
+        'Ele junta os seus aparelhos em uma rede particular e criptografada, onde quer que estejam. Você alcança o servidor de casa sem abrir nenhuma porta do roteador para a internet.',
+      ),
+    },
+    orcamento: 7800,
+    ram: 16,
+    ssd: true,
+    raid: 4,
+  },
+  {
+    id: 'ccontratos',
+    cliente: 'Nina',
+    docker: false,
+    pronta: 'b550m r5600g box d4-16 sata g3060 f450',
+    trilha: 'clientes',
+    nome: diz('Contratos que não saem daqui'),
+    resumo: diz(
+      '“Quero um assistente que resuma contratos, mas nenhum pode sair do escritório. E não tenho paciência para ver texto pingando na tela.” Nina, do escritório.',
+    ),
+    fim: diz('“Resumiu antes de eu pegar o café. E nada foi para a internet.” Nina'),
+    ensina: {
+      nome: diz('Tokens por segundo'),
+      pagina: 'token',
+      texto: diz(
+        'O modelo escreve em pedacinhos de palavra, os tokens. Tokens por segundo é a velocidade da resposta. Veja no fim da conversa a linha "eval rate".',
+      ),
+    },
+    orcamento: 8500,
+    ram: 16,
+    modelo: 'm8',
+    tps: 40,
+  },
+
   {
     id: 'j1080',
     pronta: 'b550m r5600g box d4-16 sata g3060 f450',
     trilha: 'jogos',
     nome: diz('Primeiro PC gamer'),
     resumo: diz('Jogo de mundo aberto em 1080p, com folga para ficar fluido.'),
-    orcamento: 5500,
+    orcamento: 8500,
     ram: 16,
     ssd: true,
     tela: '1080p',
@@ -63,11 +189,11 @@ export const MISSOES = [
   },
   {
     id: 'j1440',
-    pronta: 'b650 r7600 box d5-32 nvme rx9070xt f850',
+    pronta: 'b650 r7600 box d5-32 sata rx9070xt f850',
     trilha: 'jogos',
     nome: diz('Jogar em 1440p'),
     resumo: diz('Mais resolução e 100 quadros por segundo. A placa de vídeo passa a mandar.'),
-    orcamento: 11500,
+    orcamento: 18500,
     ram: 32,
     ssd: true,
     tela: '1440p',
@@ -79,7 +205,7 @@ export const MISSOES = [
     trilha: 'jogos',
     nome: diz('4K sem concessões'),
     resumo: diz('Quatro vezes mais pontos que 1080p, com tudo no máximo.'),
-    orcamento: 28000,
+    orcamento: 63000,
     ram: 32,
     ssd: true,
     tela: '4K',
@@ -93,7 +219,7 @@ export const MISSOES = [
     trilha: 'ia',
     nome: diz('IA local de entrada'),
     resumo: diz('Um assistente de 8 bilhões de parâmetros, do tipo que cabe em uma placa comum.'),
-    orcamento: 5500,
+    orcamento: 8500,
     ram: 16,
     modelo: 'm8',
     tps: 20,
@@ -105,7 +231,7 @@ export const MISSOES = [
     trilha: 'ia',
     nome: diz('IA local séria'),
     resumo: diz('Um modelo de 32 bilhões de parâmetros. A VRAM vira o centro do projeto.'),
-    orcamento: 10500,
+    orcamento: 19000,
     ram: 32,
     modelo: 'm32',
     tps: 15,
@@ -117,7 +243,7 @@ export const MISSOES = [
     trilha: 'ia',
     nome: diz('IA local pesada'),
     resumo: diz('Um modelo de 70 bilhões de parâmetros. Nenhuma placa desta loja aguenta sozinha.'),
-    orcamento: 20000,
+    orcamento: 32000,
     ram: 32,
     modelo: 'm70',
     tps: 10,
@@ -130,7 +256,7 @@ export const MISSOES = [
     trilha: 'casa',
     nome: diz('Site pequeno'),
     resumo: diz('Servidor web com banco de dados. Não precisa de placa de vídeo.'),
-    orcamento: 3000,
+    orcamento: 5000,
     ram: 16,
     ssd: true,
   },
@@ -143,7 +269,7 @@ export const MISSOES = [
     resumo: diz(
       'O seu próprio iCloud: fotos e arquivos em dois discos espelhados, para não perder nada se um queimar.',
     ),
-    orcamento: 4500,
+    orcamento: 7800,
     ram: 16,
     ssd: true,
     raid: 4,
@@ -157,7 +283,7 @@ export const MISSOES = [
     resumo: diz(
       'Arquivos, banco de dados e outros serviços para a equipe, com backup automático e firewall.',
     ),
-    orcamento: 10000,
+    orcamento: 22000,
     ram: 64,
     ssd: true,
     raid: 4,
@@ -172,7 +298,7 @@ export const MISSOES = [
     resumo: diz(
       'Um computador de escritório usado vira servidor: painel, cofre de senhas e monitor, sem subir a conta de luz.',
     ),
-    orcamento: 3500,
+    orcamento: 5500,
     ram: 16,
     ssd: true,
     watts: 65,
@@ -221,7 +347,7 @@ export const MISSOES = [
     trilha: 'nuvem',
     nome: diz('Site na nuvem'),
     resumo: diz('Uma máquina virtual no ar o mês inteiro, perto de quem acessa do Brasil.'),
-    mes: 260,
+    mes: 320,
     ram: 4,
     latencia: 50,
     portas: [22, 80],

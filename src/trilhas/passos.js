@@ -12,7 +12,8 @@ import { passosMac } from './mac.js';
 const num = n => n.toLocaleString(diz('pt-BR'), { maximumFractionDigits: 1 });
 
 // cmd: o que digitar. url: o que abrir no navegador. exemplo: texto pronto para colar no nano.
-const abrir = (titulo, texto, url, ok) => P(titulo, texto, null, ok, { url });
+// caderno: a página que explica o passo. rua: abrir com o notebook fora de casa.
+const abrir = (titulo, texto, url, ok, extra) => P(titulo, texto, null, ok, { url, ...extra });
 const LIVRE = /\bnon-free(\s|$)/m;
 const MULTI = /^\[multilib\]/m;
 
@@ -128,6 +129,7 @@ const ssh = s =>
           ),
           `ssh ${s.usuario}@${S.ipDe(s)}`,
           !s.fora,
+          { caderno: 'ssh' },
         ),
       ]
     : [];
@@ -203,6 +205,7 @@ function espelhar(s, m, pasta, nome) {
       ),
       `sudo mdadm --create ${md} --level=1 --raid-devices=2 ${d.join(' ')}`,
       s.raid,
+      { caderno: 'raid' },
     ),
     P(
       diz('Criar o sistema de arquivos'),
@@ -285,14 +288,17 @@ function compartilhar(s, nome, pasta) {
 }
 
 const usaDocker = s => [
-  instalar(
-    s,
-    diz('Instalar o Docker'),
-    diz(
-      'Ele roda cada programa em um contêiner, com tudo o que o programa precisa, sem espalhar arquivos pelo sistema.',
+  {
+    ...instalar(
+      s,
+      diz('Instalar o Docker'),
+      diz(
+        'Ele roda cada programa em um contêiner, com tudo o que o programa precisa, sem espalhar arquivos pelo sistema.',
+      ),
+      'docker',
     ),
-    'docker',
-  ),
+    caderno: 'conteiner',
+  },
   ...ligar(s, 'docker'),
 ];
 
@@ -379,6 +385,71 @@ function placaNoDocker(s) {
   ];
 }
 
+/** Usar o Nextcloud longe de casa, pela rede do Tailscale. */
+function daRua(s) {
+  const v = s.visto;
+  const k = s.docker?.caixas.find(x => x.imagem === 'nextcloud' && x.on);
+  const ip = S.ipTail(s);
+  return [
+    abrir(
+      diz('Sair de casa'),
+      diz(
+        'Leve o notebook para a rua e tente o mesmo endereço, usando o 4G do celular. Não vai abrir: 192.168 só existe dentro da sua rede.',
+      ),
+      `http://${S.ipDe(s)}:8080`,
+      v.rua || v.deFora,
+      { rua: true },
+    ),
+    P(
+      diz('Instalar o Tailscale'),
+      diz('O instalador oficial descobre a sua distribuição, instala o programa e liga o serviço.'),
+      'curl -fsSL https://tailscale.com/install.sh | sh',
+      S.tem(s, 'tailscale') && s.servicos.tailscaled?.on,
+      { caderno: 'tailscale' },
+    ),
+    P(
+      diz('Entrar na sua rede'),
+      diz(
+        'Ele mostra um link para você entrar com a sua conta. Os aparelhos que usam a mesma conta passam a se enxergar.',
+      ),
+      'sudo tailscale up',
+      ip,
+    ),
+    P(
+      diz('Descobrir o endereço novo'),
+      diz(
+        'Cada aparelho ganha um que começa com 100. Ele não muda, nem quando você troca de rede.',
+      ),
+      'tailscale ip -4',
+      v.tailscale,
+    ),
+    abrir(
+      diz('Tentar de novo, da rua'),
+      diz('Agora o caminho existe. Mas o Nextcloud desconfia de endereços que ele não conhece.'),
+      `http://${ip}:8080`,
+      v.dominio || v.deFora,
+      { rua: true },
+    ),
+    P(
+      diz('Apresentar o endereço ao Nextcloud'),
+      diz(
+        'O occ é o comando de administração dele. O -u roda como www-data, o usuário do servidor web, e a lista trusted_domains diz por quais endereços ele atende.',
+      ),
+      `sudo docker exec -u www-data ${k?.nome ?? 'nuvem'} php occ config:system:set trusted_domains 1 --value=${ip}`,
+      v.deFora || (k && ip && S.confia(s, k, ip)),
+    ),
+    abrir(
+      diz('Ver as fotos da rua'),
+      diz(
+        'Abra outra vez, ainda no 4G, e envie umas fotos. Elas vão direto para o espelho em casa.',
+      ),
+      `http://${ip}:8080`,
+      v.deFora,
+      { rua: true },
+    ),
+  ];
+}
+
 const noAr = (s, app) =>
   S.portas(s).some(p => p.app === app || (p.caixa && S.imgDe(p.caixa).app === app));
 
@@ -399,12 +470,14 @@ function usarModelo(s, x, dentro) {
       diz`São ${num(x.arquivo)} GB de pesos, que ficam guardados no ${dentro ? diz('volume, fora do contêiner. Se você apagar o contêiner, eles continuam lá.') : diz('disco.')}`,
       `${o} pull ${x.tag}`,
       s.modelos.includes(x.tag),
+      { caderno: 'quant' },
     ),
     P(
       diz('Conversar com ele'),
       diz('O --verbose mostra a velocidade no fim. Compare com a estimativa que você viu antes.'),
       diz`${o} run ${x.tag} --verbose "O que é um servidor?"`,
       v.conversa,
+      { caderno: 'token' },
     ),
     s.carregado || v.ps
       ? P(
@@ -412,6 +485,7 @@ function usarModelo(s, x, dentro) {
           diz('A coluna PROCESSOR diz quanto do modelo ficou na placa de vídeo.'),
           `${o} ps`,
           v.ps,
+          { caderno: 'vram' },
         )
       : P(
           diz('Ver onde ele está rodando'),
@@ -447,6 +521,7 @@ export function passos(s, m, missao) {
   const x = MODELOS[missao.modelo];
   const d = distro(s);
   const placa = gpus(m)[0];
+  const roteiro = missao.roteiro ?? missao.id;
   if (missao.tela) {
     return [
       P(
@@ -482,6 +557,7 @@ export function passos(s, m, missao) {
         diz('Abre o jogo na sua máquina. Compare as resoluções e os limites de quadros.'),
         'steam',
         v.jogo,
+        { caderno: 'quadros' },
       ),
     ];
   }
@@ -577,7 +653,7 @@ export function passos(s, m, missao) {
           ]),
     ];
   }
-  if (missao.id === 'lab') {
+  if (roteiro === 'lab') {
     const casa = S.casa(s) + '/lab';
     const no = s.docker?.caixas.filter(k => k.projeto === 'lab' && k.on).length;
     return [
@@ -622,7 +698,7 @@ export function passos(s, m, missao) {
         ),
         'nano compose.yaml',
         S.existe(s, casa + '/compose.yaml'),
-        { exemplo: LAB },
+        { exemplo: LAB, caderno: 'conteiner' },
       ),
       P(
         diz('Subir tudo'),
@@ -650,7 +726,7 @@ export function passos(s, m, missao) {
       ),
     ];
   }
-  if (missao.id === 'nas' && !missao.docker) {
+  if (roteiro === 'nas' && !missao.docker) {
     return [
       P(
         diz('Ver os discos'),
@@ -678,7 +754,7 @@ export function passos(s, m, missao) {
       ),
     ];
   }
-  if (missao.id === 'nas') {
+  if (roteiro === 'nas') {
     return [
       P(
         diz('Ver os discos'),
@@ -709,6 +785,7 @@ export function passos(s, m, missao) {
         `http://${S.ipDe(s)}:8080`,
         v['app-nextcloud'],
       ),
+      ...(missao.fora ? daRua(s) : []),
       P(
         diz('Conferir o espelho'),
         diz('Procure "clean" e os dois discos em "active sync".'),
@@ -717,7 +794,7 @@ export function passos(s, m, missao) {
       ),
     ];
   }
-  if (missao.id === 'empresa') {
+  if (roteiro === 'empresa') {
     const caixas = s.docker?.caixas.filter(k => k.projeto === 'empresa' && k.on).length;
     const porDocker = missao.docker;
     const sh = '/usr/local/bin/backup.sh';
@@ -783,7 +860,7 @@ export function passos(s, m, missao) {
               ),
               'nano compose.yaml',
               S.existe(s, '/srv/empresa/compose.yaml'),
-              { exemplo: COMPOSE },
+              { exemplo: COMPOSE, caderno: 'conteiner' },
             ),
             P(
               diz('Subir tudo'),
@@ -878,7 +955,7 @@ export function passos(s, m, missao) {
     'free -h',
     v.free,
   );
-  if ((missao.id === 'site' || missao.id === 'nsite') && missao.docker) {
+  if ((roteiro === 'site' || roteiro === 'nsite') && missao.docker) {
     const pag = `${S.casa(s)}/site/index.html`;
     const arq = `${S.casa(s)}/site/Dockerfile`;
     const web = s.docker?.caixas.find(
@@ -886,6 +963,7 @@ export function passos(s, m, missao) {
     );
     const banco = s.docker?.caixas.find(k => k.on && k.imagem === 'postgres');
     const nome = web?.nome ?? 'web';
+    const receita = s.vm || missao.cliente; // a página vai dentro da imagem, para rodar em outra máquina
     return [
       ...ssh(s),
       memoria,
@@ -915,7 +993,7 @@ export function passos(s, m, missao) {
         s.arquivos[pag]?.trim(),
         { exemplo: PAGINA },
       ),
-      ...(!s.vm
+      ...(!receita
         ? [
             P(
               diz('Subir o servidor web'),
@@ -970,6 +1048,7 @@ export function passos(s, m, missao) {
           : diz('Abra do seu notebook, pelo endereço do servidor na rede de casa.'),
         `http://${S.ipDe(s)}`,
         v.site,
+        { caderno: 'porta' },
       ),
       P(
         diz('Olhar dentro do contêiner'),
@@ -997,25 +1076,27 @@ export function passos(s, m, missao) {
               v.banidos,
             ),
           ]
-        : [
-            P(
-              diz('Subir o banco de dados'),
-              diz(
-                'O -e passa a senha para o PostgreSQL, e o -v guarda os dados em um volume. Sem o volume, apagar o contêiner apaga o banco.',
+        : missao.cliente
+          ? []
+          : [
+              P(
+                diz('Subir o banco de dados'),
+                diz(
+                  'O -e passa a senha para o PostgreSQL, e o -v guarda os dados em um volume. Sem o volume, apagar o contêiner apaga o banco.',
+                ),
+                'docker run -d --name banco -e POSTGRES_PASSWORD=troque-esta-senha -v banco:/var/lib/postgresql/data --restart always postgres:17',
+                banco,
               ),
-              'docker run -d --name banco -e POSTGRES_PASSWORD=troque-esta-senha -v banco:/var/lib/postgresql/data --restart always postgres:17',
-              banco,
-            ),
-            P(
-              diz('Criar o banco do site'),
-              diz('O psql está dentro do contêiner, então o comando vai pelo exec.'),
-              `docker exec ${banco?.nome ?? 'banco'} psql -U postgres -c "CREATE DATABASE site;"`,
-              banco && S.porDentro(s, banco).bancos.length > 1,
-            ),
-          ]),
+              P(
+                diz('Criar o banco do site'),
+                diz('O psql está dentro do contêiner, então o comando vai pelo exec.'),
+                `docker exec ${banco?.nome ?? 'banco'} psql -U postgres -c "CREATE DATABASE site;"`,
+                banco && S.porDentro(s, banco).bancos.length > 1,
+              ),
+            ]),
     ];
   }
-  if (missao.id === 'site' || missao.id === 'nsite') {
+  if (roteiro === 'site' || roteiro === 'nsite') {
     return [
       ...ssh(s),
       memoria,
@@ -1059,6 +1140,7 @@ export function passos(s, m, missao) {
           : diz('Abra do seu notebook, pelo endereço do servidor na rede de casa.'),
         `http://${S.ipDe(s)}`,
         v.site,
+        { caderno: 'porta' },
       ),
       ...(s.vm
         ? [

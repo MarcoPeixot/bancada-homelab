@@ -272,8 +272,8 @@ export function docker(a, c, so) {
     let vivo = false;
     const x = { env: {} };
     for (; i < r.length && r[i][0] === '-'; i++) {
-      if (r[i] === '-u') {
-        i++;
+      if (r[i] === '-u' || r[i] === '--user') {
+        x.usuario = r[++i];
       } else if (r[i] === '-w') {
         x.cwd = r[++i];
       } else if (r[i] === '-e') {

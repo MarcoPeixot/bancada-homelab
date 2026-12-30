@@ -27,7 +27,7 @@ export const REDE = {
     /^r/.test(a[0] ?? '')
       ? `default via ${c.s.vm ? '203.0.113.1' : '192.168.0.1'} dev ${c.s.vm ? 'ens3' : 'enp5s0'}`
       : tabela(
-          `1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n    inet 127.0.0.1/8 scope host lo\n2: ${c.s.vm ? 'ens3' : 'enp5s0'}: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    inet ${cor(c, '35', S.ipDe(c.s))}/24 scope global${c.s.servicos.docker?.on ? '\n3: docker0: <BROADCAST,MULTICAST,UP> mtu 1500\n    inet 172.17.0.1/16 scope global docker0' : ''}`,
+          `1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n    inet 127.0.0.1/8 scope host lo\n2: ${c.s.vm ? 'ens3' : 'enp5s0'}: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    inet ${cor(c, '35', S.ipDe(c.s))}/24 scope global${c.s.servicos.docker?.on ? '\n3: docker0: <BROADCAST,MULTICAST,UP> mtu 1500\n    inet 172.17.0.1/16 scope global docker0' : ''}${S.ipTail(c.s) ? `\n4: tailscale0: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1280\n    inet ${S.ipTail(c.s)}/32 scope global tailscale0` : ''}`,
         ),
   ping(a, c) {
     const o = opcoes(a, 'ciW');
@@ -39,7 +39,7 @@ export const REDE = {
         2,
       );
     }
-    const casa = ['localhost', '127.0.0.1', c.s.host, S.ipDe(c.s)].includes(h);
+    const casa = ['localhost', '127.0.0.1', c.s.host, S.ipDe(c.s), S.ipTail(c.s)].includes(h);
     const local = /^192\.168\.0\.1$/.test(h);
     if (!casa && !local && !/^\d+(\.\d+){3}$|\.\w{2,}$/.test(h)) {
       return erro(`ping: ${h}: Name or service not known`, undefined, 2);
@@ -135,12 +135,12 @@ export const REDE = {
     if (['ifconfig.me', 'icanhazip.com', 'api.ipify.org'].includes(host)) {
       return c.s.vm ? S.ipDe(c.s) : '198.51.100.7';
     }
-    if (!['localhost', '127.0.0.1', S.ipDe(c.s), c.s.host].includes(host)) {
+    if (!['localhost', '127.0.0.1', S.ipDe(c.s), S.ipTail(c.s), c.s.host].includes(host)) {
       return calado(
         erro(
           `curl: (6) Could not resolve host: ${host}`,
           diz(
-            'O simulador não acessa a internet. Aqui o curl fala com esta máquina e baixa o instalador do Ollama.',
+            'O simulador não acessa a internet. Aqui o curl fala com esta máquina e baixa os instaladores do Ollama, do uv e do Tailscale.',
           ),
           6,
         ),

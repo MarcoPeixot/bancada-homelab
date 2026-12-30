@@ -59,6 +59,7 @@ export const SERVICOS = {
     },
   },
   fail2ban: { nome: 'Fail2Ban Service', cmd: 'fail2ban-server' },
+  tailscaled: { nome: 'Tailscale node agent', cmd: '/usr/sbin/tailscaled --port=41641' },
 };
 
 export function anotar(s, nome, linha) {

@@ -1,25 +1,29 @@
-// Máquina alugada na nuvem: regiões, tamanhos, custo e avaliação. Preços são valores de jogo.
+// Máquina alugada na nuvem: regiões, tamanhos, custo e avaliação.
 import { diz } from '../idioma.js';
 import { itemModelo } from './avaliar.js';
 import { num } from './montagem.js';
 
-// ---- nuvem: preços por hora, valores de jogo
+// ---- nuvem: preços de tabela em dólar, sem impostos, vistos em 29/12/2026. Cada tamanho copia uma
+// máquina da AWS; a A100 é do Google Cloud, e fora dos EUA o preço dela é estimado.
+export const DOLAR = 5.68; // PTAX de venda, Banco Central
+
+// gb: um GB de disco por mês (gp3)
 export const REGIOES = [
-  { id: 'sp', nome: 'São Paulo', ms: 12, fator: 1.35 },
-  { id: 'us', nome: diz('Virgínia, EUA'), ms: 125, fator: 1 },
-  { id: 'eu', nome: diz('Frankfurt, Alemanha'), ms: 210, fator: 1.1 },
+  { id: 'sp', nome: 'São Paulo', ms: 12, gb: 0.152 },
+  { id: 'us', nome: diz('Virgínia, EUA'), ms: 125, gb: 0.08 },
+  { id: 'eu', nome: diz('Frankfurt, Alemanha'), ms: 210, gb: 0.0952 },
 ];
 
 export const TAMANHOS = [
-  { id: 'p', nome: diz('Pequena'), nucleos: 2, gb: 4, hora: 0.22 },
-  { id: 'm', nome: diz('Média'), nucleos: 4, gb: 16, hora: 0.95 },
-  { id: 'g', nome: diz('Grande'), nucleos: 16, gb: 64, hora: 3.8 },
+  { id: 'p', nome: diz('Pequena'), nucleos: 2, gb: 4, usd: { us: 0.0376, sp: 0.0605, eu: 0.0432 } },
+  { id: 'm', nome: diz('Média'), nucleos: 4, gb: 16, usd: { us: 0.1504, sp: 0.2419, eu: 0.1728 } },
+  { id: 'g', nome: diz('Grande'), nucleos: 16, gb: 64, usd: { us: 0.6912, sp: 1.1016, eu: 0.828 } },
   {
     id: 'l4',
     nome: 'GPU L4',
     nucleos: 8,
     gb: 32,
-    hora: 4.2,
+    usd: { us: 0.9776, sp: 1.6617, eu: 1.2225 },
     gpu: {
       id: 'l4',
       nome: 'L4',
@@ -36,7 +40,7 @@ export const TAMANHOS = [
     nome: 'GPU A10',
     nucleos: 8,
     gb: 32,
-    hora: 6.5,
+    usd: { us: 1.212, sp: 2.0602, eu: 1.5156 },
     gpu: {
       id: 'a10',
       nome: 'A10',
@@ -53,7 +57,7 @@ export const TAMANHOS = [
     nome: 'GPU A100',
     nucleos: 12,
     gb: 170,
-    hora: 21,
+    usd: { us: 5.0688, sp: 8.6, eu: 6.3 },
     gpu: {
       id: 'a100',
       nome: 'A100 80GB',
@@ -67,10 +71,14 @@ export const TAMANHOS = [
   },
 ];
 
+/** Preços em reais: uma hora ligada, e o disco por mês. */
+export const horaDe = (t, r) => t.usd[r.id] * DOLAR;
+export const discoMes = v => v.disco * REGIOES.find(x => x.id === v.regiao).gb * DOLAR;
+
 export const custoMes = v => {
   const t = TAMANHOS.find(x => x.id === v.tamanho);
   const r = REGIOES.find(x => x.id === v.regiao);
-  return t.hora * r.fator * v.horas * 30 + v.disco * 0.5;
+  return horaDe(t, r) * v.horas * 30 + discoMes(v);
 };
 
 /** A máquina virtual no mesmo formato de uma montagem, para o Linux não saber a diferença. */

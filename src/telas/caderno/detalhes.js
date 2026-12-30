@@ -737,6 +737,57 @@ export const DETALHES = {
       ],
     ],
   },
+  tailscale: {
+    partes: [
+      [
+        diz('O que ele usa por baixo'),
+        diz(
+          '<p>Uma <b>VPN</b> é uma rede particular que passa por dentro da internet. O Tailscale usa o <b>WireGuard</b>, um protocolo aberto que criptografa a conversa entre dois aparelhos. Em vez de todo mundo passar por um servidor no meio, cada aparelho fala direto com o outro.</p>',
+        ),
+      ],
+      [
+        diz('Quem guarda a chave'),
+        diz(
+          '<p>Cada aparelho cria o próprio par de chaves. A pública vai para o servidor de coordenação do Tailscale, que a entrega aos seus outros aparelhos. A <b>privada nunca sai</b> do aparelho, então a empresa não consegue ler o que passa.</p>',
+        ),
+      ],
+      [
+        diz('Como atravessa o roteador'),
+        diz(
+          '<p>O roteador de casa barra quem chega de fora, mas deixa voltar a resposta de quem saiu. O Tailscale faz os dois lados saírem ao mesmo tempo, e cada um parece a resposta do outro. Quando a rede não deixa, a conversa passa por um repetidor, o <b>DERP</b>. Fica mais lenta e continua criptografada.</p>',
+        ),
+      ],
+      [
+        diz('De onde vêm os endereços 100'),
+        diz(
+          '<p>Vão de 100.64.0.0 a 100.127.255.255, uma faixa reservada para operadoras de internet. Por isso não batem com os 192.168 e os 10 das redes de casa. O endereço fica com o aparelho mesmo quando ele troca do Wi-Fi para o 4G.</p>',
+        ),
+      ],
+      [
+        diz('Quando não basta'),
+        diz(
+          '<p>Só entra quem está na sua rede. Para o bairro ver o cardápio da padaria, o site precisa estar na internet de verdade. O plano Personal é gratuito e aceita até seis pessoas, na consulta de 29/12/2026.</p>',
+        ),
+      ],
+    ],
+    fontes: [
+      [diz('Tailscale: o que é (em inglês)'), 'https://tailscale.com/kb/1151/what-is-tailscale'],
+      [
+        diz('Tailscale: como funciona (em inglês)'),
+        'https://tailscale.com/blog/how-tailscale-works',
+      ],
+      [
+        diz('Tailscale: como atravessa o roteador (em inglês)'),
+        'https://tailscale.com/blog/how-nat-traversal-works',
+      ],
+      [
+        diz('Tailscale: os endereços 100 (em inglês)'),
+        'https://tailscale.com/kb/1015/100.x-addresses',
+      ],
+      [diz('Tailscale: planos (em inglês)'), 'https://tailscale.com/pricing'],
+      [diz('WireGuard: página oficial (em inglês)'), 'https://www.wireguard.com/'],
+    ],
+  },
   nuvem: {
     partes: [
       [

@@ -202,6 +202,116 @@ export const PROGRAMAS = {
     const l = Object.entries(S.compartilhadas(c.s.arquivos['/etc/samba/smb.conf'] ?? ''));
     return `Load smb config files from /etc/samba/smb.conf\nLoaded services file OK.\nServer role: ROLE_STANDALONE\n${l.map(([n, x]) => `\n[${n}]\n\tpath = ${x.path ?? ''}\n\tread only = ${x.le ? 'Yes' : 'No'}`).join('\n')}`;
   },
+
+  // ---- Tailscale: a rede particular entre os aparelhos da pessoa
+  'instalar-tailscale'(a, c) {
+    const { s, m } = c;
+    if (!S.tem(s, 'tailscale')) S.instalarPacote(s, 'tailscale');
+    s.servicos.tailscaled.auto = true;
+    S.subir(s, m, 'tailscaled');
+    return {
+      saida: [
+        { t: `Installing Tailscale for ${S.distro(s).curto}`, ms: 1400 },
+        {
+          t: 'Installation complete! Log in to start using Tailscale by running:\n\nsudo tailscale up',
+        },
+      ],
+    };
+  },
+  tailscale(a, c) {
+    const { s } = c;
+    const sub = a[0];
+    if (!s.servicos.tailscaled?.on) {
+      return erro(
+        "failed to connect to local tailscaled; it doesn't appear to be running (sudo systemctl start tailscaled ?)",
+        diz('O serviço está parado. Ligue com: sudo systemctl enable --now tailscaled'),
+      );
+    }
+    if ((sub === 'up' || sub === 'down') && !c.root) {
+      return erro(
+        `Access denied: prefs write access denied\n\nUse 'sudo tailscale ${sub}'.`,
+        DICA_SUDO,
+      );
+    }
+    if (sub === 'up') {
+      if (s.tail) return '';
+      s.tail = '100.101.102.103';
+      return {
+        saida: [
+          {
+            t: '\nTo authenticate, visit:\n\n\thttps://login.tailscale.com/a/1f2e3d4c5b6a\n',
+            ms: 1800,
+          },
+          { t: 'Success.' },
+        ],
+        dica: diz(
+          'No Linux de verdade, você abre esse link e entra com a sua conta. Aqui o simulador entrou por você, e o seu notebook já estava nela.',
+        ),
+      };
+    }
+    if (sub === 'down') {
+      s.tail = null;
+      return '';
+    }
+    if (sub === 'status' || sub === 'ip') {
+      if (!s.tail) {
+        return erro(
+          sub === 'ip' ? 'no current Tailscale IPs; state: NeedsLogin' : 'Logged out.',
+          diz('Falta entrar na conta: sudo tailscale up'),
+        );
+      }
+      s.visto.tailscale = true;
+      const linha = (ip, nome, so, estado) =>
+        `${ip.padEnd(16)}${nome.padEnd(21)}${(s.usuario + '@').padEnd(13)}${so.padEnd(8)}${estado}`;
+      return sub === 'ip'
+        ? s.tail + (a.includes('-4') ? '' : '\nfd7a:115c:a1e0::6601:6667')
+        : [
+            linha(s.tail, s.host, 'linux', '-'),
+            linha(
+              '100.88.14.7',
+              'notebook',
+              'macOS',
+              s.rua ? 'active; direct 198.51.100.23:41641' : '-',
+            ),
+          ].join('\n');
+    }
+    return erro(
+      'The easiest, most secure way to use WireGuard.\n\nUSAGE\n  tailscale [flags] <subcommand> [command flags]\n\nSUBCOMMANDS\n  up          Connect to Tailscale, logging in if needed\n  down        Disconnect from Tailscale\n  ip          Show Tailscale IP addresses\n  status      Show state of tailscaled and its connections',
+      diz('O simulador tem estes quatro.'),
+    );
+  },
+  /** O occ é a administração do Nextcloud, e só existe dentro do contêiner dele. */
+  php(a, c) {
+    const arq = '/var/www/html/config/config.php';
+    const t = c.ler(arq);
+    if (a[0] !== 'occ' || t == null) {
+      return erro(
+        `Could not open input file: ${a[0] ?? ''}`,
+        diz('Aqui o php só roda o occ, que é a administração do Nextcloud.'),
+      );
+    }
+    if (c.usuario !== 'www-data') {
+      return erro(
+        'Console has to be executed with the user that owns the file config/config.php\nCurrent user id: 0\nOwner user id: 33',
+        diz('Entre como o usuário do servidor web: docker exec -u www-data ...'),
+      );
+    }
+    const valor = a.find(x => x.startsWith('--value='))?.slice(8);
+    if (a[1] === 'config:system:set' && a[2] === 'trusted_domains' && /^\d+$/.test(a[3]) && valor) {
+      const l = new Map([...t.matchAll(/(\d+) => '([^']*)'/g)].map(x => [+x[1], x[2]]));
+      l.set(+a[3], valor.replace(/'/g, ''));
+      const lista = [...l].map(([i, v]) => `${i} => '${v}'`).join(', ');
+      c.s.arquivos[arq] =
+        `<?php\n$CONFIG = array ('installed' => true, 'trusted_domains' => array (${lista}));\n`;
+      return `System config value trusted_domains => ${a[3]} set to string ${valor}`;
+    }
+    return erro(
+      diz('occ: fora do simulador'),
+      diz(
+        'Aqui ele autoriza um endereço: php occ config:system:set trusted_domains 1 --value=ENDEREÇO',
+      ),
+    );
+  },
   'instalar-ollama'(a, c) {
     const placas = S.placasAtivas(c.s, c.m);
     const { s } = c;

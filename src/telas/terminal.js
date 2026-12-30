@@ -24,6 +24,7 @@ import { guardarSessao } from '../python/python.js';
 import { DISCOS, gpus } from '../regras/montagem.js';
 import { tocar } from '../som.js';
 import { passos } from '../trilhas/passos.js';
+import { PAGINAS } from './caderno/paginas.js';
 import { criarNavegador, h } from './navegador.js';
 import { desenharPainel } from './painel-aws.js';
 import { PALETAS } from './temas.js';
@@ -109,7 +110,7 @@ export function criarTerminal({ aoMudar, aoCarregar, aoDesligar, aoJogar, aoConc
     aoMudar(s);
   };
   const web = criarNavegador({
-    estado: () => ({ s, m }),
+    estado: () => ({ s, m, fora: missao.fora }),
     aoCarregar,
     aoMudar: x => {
       mudou(x);
@@ -594,6 +595,21 @@ export function criarTerminal({ aoMudar, aoCarregar, aoDesligar, aoJogar, aoConc
     mudou({ ...s, visto: { ...s.visto, painel: true } });
     guia();
   }
+  /** O atalho para a página que explica o passo. A novidade do pedido vem em destaque. */
+  function explicar(pagina) {
+    const botao = elemento('button', diz`No caderno: ${PAGINAS.find(x => x.id === pagina).t}`, {
+      className: 'no-caderno',
+    });
+    botao.dataset.caderno = pagina;
+    if (missao.ensina?.pagina !== pagina) return botao;
+    const aula = elemento('aside', '', { className: 'aula' });
+    aula.append(
+      elemento('h4', diz`Novidade: ${missao.ensina.nome}`),
+      elemento('p', missao.ensina.texto),
+      botao,
+    );
+    return aula;
+  }
   function guia() {
     if (!$('mapa').hidden) {
       if (missao.cluster) {
@@ -620,7 +636,7 @@ export function criarTerminal({ aoMudar, aoCarregar, aoDesligar, aoJogar, aoConc
                   onclick() {
                     if (ocupado) return;
                     mostrar('web');
-                    web.ir(p.url);
+                    web.ir(p.url, missao.fora && !!p.rua);
                   },
                 })
               : p.painel
@@ -633,6 +649,7 @@ export function criarTerminal({ aoMudar, aoCarregar, aoDesligar, aoJogar, aoConc
                     title: diz('Colocar no terminal'),
                     onclick: () => por(p.cmd),
                   }),
+            ...(p.caderno ? [explicar(p.caderno)] : []),
           );
         }
         return li;

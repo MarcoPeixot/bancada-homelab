@@ -83,6 +83,7 @@ const MANUAL = {
     psql: [diz('fala com o PostgreSQL'), 'sudo -u postgres psql -c "CREATE DATABASE loja;"'],
     docker: [diz('roda programas em contêineres'), 'docker run -d -p 8080:80 nginx'],
     ollama: [diz('roda modelos de IA'), 'ollama run llama3.1:8b'],
+    tailscale: [diz('liga os seus aparelhos em uma rede particular'), 'sudo tailscale up'],
     steam: [diz('abre o jogo'), 'steam'],
   },
   [diz('Programar e guardar versões')]: {

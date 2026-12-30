@@ -1644,4 +1644,25 @@ echo "backup ready: $(ls $destino | wc -l) file(s)"
   'Ver a sua máquina': 'See your machine',
   'Mostra o sistema e as peças em um quadro só.':
     'Shows the system and the parts in a single panel.',
+  'Sair de casa': 'Leave the house',
+  'Leve o notebook para a rua e tente o mesmo endereço, usando o 4G do celular. Não vai abrir: 192.168 só existe dentro da sua rede.':
+    "Take the laptop out and try the same address, using your phone's 4G. It will not open: 192.168 only exists inside your network.",
+  'Instalar o Tailscale': 'Install Tailscale',
+  'O instalador oficial descobre a sua distribuição, instala o programa e liga o serviço.':
+    'The official installer finds out your distribution, installs the program and starts the service.',
+  'Entrar na sua rede': 'Join your network',
+  'Ele mostra um link para você entrar com a sua conta. Os aparelhos que usam a mesma conta passam a se enxergar.':
+    'It shows a link for you to sign in to your account. Devices on the same account start to see each other.',
+  'Descobrir o endereço novo': 'Find the new address',
+  'Cada aparelho ganha um que começa com 100. Ele não muda, nem quando você troca de rede.':
+    'Each device gets one that starts with 100. It does not change, even when you switch networks.',
+  'Tentar de novo, da rua': 'Try again, from outside',
+  'Agora o caminho existe. Mas o Nextcloud desconfia de endereços que ele não conhece.':
+    'Now there is a path. But Nextcloud does not trust addresses it does not know.',
+  'Apresentar o endereço ao Nextcloud': 'Introduce the address to Nextcloud',
+  'O occ é o comando de administração dele. O -u roda como www-data, o usuário do servidor web, e a lista trusted_domains diz por quais endereços ele atende.':
+    'occ is its admin command. The -u runs it as www-data, the web server user, and the trusted_domains list says which addresses it answers on.',
+  'Ver as fotos da rua': 'See the photos from outside',
+  'Abra outra vez, ainda no 4G, e envie umas fotos. Elas vão direto para o espelho em casa.':
+    'Open it once more, still on 4G, and upload a few photos. They go straight to the mirror at home.',
 };

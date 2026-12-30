@@ -49,6 +49,8 @@ const guarda = (s, m, dir) =>
 const APPS = {
   pasta: (s, m, r) =>
     diz`<div class="app"><h4>Pasta ${h(r.nome)}</h4><p>É assim que ela aparece no Finder, no Explorador de Arquivos ou no app de arquivos do celular. Guardando em ${h(r.dir)}, ${guarda(s, m, r.dir)}</p>${album(s, r.dir, r.trava)}</div>`,
+  dominio: (s, m, r) =>
+    diz`<div class="app"><h4>Acesso por um endereço não autorizado</h4><p>O Nextcloud recebeu o pedido, mas ${h(r.host)} não está na lista dele. Quem administra o servidor precisa somar esse endereço em <code>trusted_domains</code>, no config.php.</p></div>`,
   nextcloud(s, m) {
     const v = caixaDe(s, 'nextcloud').volumes[0]?.[0];
     const dir = v && S.origem(v);
@@ -99,9 +101,19 @@ export function criarNavegador({ estado, aoMudar, aoCarregar }) {
     $('pagina').innerHTML = `<div class="vazia"><h3>${h(titulo)}</h3><p>${h(texto)}</p></div>`;
   };
 
-  function ir(endereco) {
+  /** Mostra de onde o notebook acessa. Só aparece nos pedidos que precisam abrir longe de casa. */
+  function pintarOnde() {
+    const { s, fora } = estado();
+    $('onde').hidden = !fora;
+    $('onde').textContent = s?.rua ? diz('Na rua, no 4G') : diz('Em casa, no Wi-Fi');
+  }
+
+  /** rua: muda o notebook de lugar antes de abrir. Sem ela, fica onde está. */
+  function ir(endereco, rua) {
     vez++;
     aoCarregar(false);
+    if (rua !== undefined && estado().s) aoMudar({ ...estado().s, rua });
+    pintarOnde();
     const { s } = estado();
     if (!s || !endereco.trim()) return;
     $('endereco').value = endereco;
@@ -168,6 +180,9 @@ export function criarNavegador({ estado, aoMudar, aoCarregar }) {
     e.preventDefault();
     ir($('endereco').value);
   };
+  $('onde').onclick = () => {
+    if (!falando) ir($('endereco').value, !estado().s?.rua);
+  };
   $('pagina').addEventListener('submit', e => {
     e.preventDefault();
     const i = e.target.elements.q;
@@ -207,6 +222,7 @@ export function criarNavegador({ estado, aoMudar, aoCarregar }) {
     repor(p) {
       $('endereco').value = p.endereco;
       ({ aberta } = p);
+      pintarOnde();
       if (!aberta) return;
       const { de, r } = aberta;
       // o motivo do erro sai no idioma novo, se ainda for o mesmo erro
@@ -219,6 +235,7 @@ export function criarNavegador({ estado, aoMudar, aoCarregar }) {
     limpar(s) {
       vez++;
       aberta = null;
+      pintarOnde();
       $('endereco').value = `http://${s.local ? 'localhost' : S.ipDe(s)}`;
       vazia(
         s.local ? diz('Navegador do Mac') : diz('Navegador do seu notebook'),

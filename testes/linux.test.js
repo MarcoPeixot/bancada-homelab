@@ -25,6 +25,7 @@ import { MISSOES } from '../src/regras/missoes.js';
 import { instalar } from '../src/regras/montagem.js';
 import { maquinaVirtual } from '../src/regras/nuvem.js';
 import { peca } from '../src/regras/pecas.js';
+import { PAGINAS } from '../src/telas/caderno/paginas.js';
 import { MISSOES_AWS, caminhos } from '../src/trilhas/aws.js';
 import { CONSERTOS, servidorQuebrado } from '../src/trilhas/consertos.js';
 import { passos } from '../src/trilhas/passos.js';
@@ -73,8 +74,10 @@ test('seguir o roteiro ao pé da letra completa cada objetivo, em todas as distr
         ['livre', SITE],
         ['nsite', nsite, { vm: true, grupo: [22, 80] }],
         ['nia', nia, { vm: true, grupo: [22] }],
+        ...MISSOES.filter(x => x.cliente && x.id !== 'cluz').map(x => [x.id, montar(x.pronta)]),
       ]) {
         if (docker && missao(id).docker === undefined) continue;
+        if (missao(id).cliente && docker !== !!missao(id).docker) continue;
         let s = novo(m, distro, extra);
         const onde = `${distro} ${id}${docker ? ' com Docker' : ''}`;
         const alvo = { ...missao(id), docker };
@@ -82,8 +85,9 @@ test('seguir o roteiro ao pé da letra completa cada objetivo, em todas as distr
           const p = passos(s, m, alvo).find(x => !x.ok);
           if (!p) break;
           if (p.url) {
-            const v = visitar(s, p.url);
-            assert.equal(v.r.status, 200, `${onde}: ${p.url}: ${JSON.stringify(v.r)}`);
+            // da rua, as primeiras tentativas falham de propósito
+            const v = visitar(alvo.fora ? { ...s, rua: !!p.rua } : s, p.url);
+            assert.ok(p.rua || v.r.status === 200, `${onde}: ${p.url}: ${JSON.stringify(v.r)}`);
             s = v.s;
           } else {
             const r = executar(s, p.cmd, m);
@@ -111,6 +115,57 @@ test('seguir o roteiro ao pé da letra completa cada objetivo, em todas as distr
         assert.equal(!!s.docker, docker, `${onde}: Docker só no modo Docker`);
       }
     }
+  }
+});
+
+test('Tailscale: da rua só abre pelo endereço 100, e o Nextcloud ainda precisa confiar nele', () => {
+  const abrir = (s, url) => visitar(s, url).r;
+  let { s } = rodar(NAS, [
+    'sudo apt update',
+    'sudo apt install -y docker.io',
+    'sudo docker run -d --name nuvem -p 8080:80 --restart always nextcloud',
+    'sudo ufw enable',
+  ]);
+  const casa = `http://${ipDe(s)}:8080`;
+  const longe = 'http://100.101.102.103:8080';
+  assert.equal(abrir(s, casa).app, 'nextcloud');
+  assert.ok(abrir({ ...s, rua: true }, casa).erro);
+  assert.ok(abrir({ ...s, rua: true }, longe).erro);
+
+  assert.match(rodar(NAS, ['tailscale up'], s).texto, /tailscale\.com\/install\.sh/);
+  s = rodar(NAS, ['curl -fsSL https://tailscale.com/install.sh | sh'], s).s;
+  assert.match(rodar(NAS, ['tailscale up'], s).texto, /Access denied/);
+  assert.match(rodar(NAS, ['tailscale ip -4'], s).texto, /NeedsLogin/);
+  assert.ok(abrir({ ...s, rua: true }, longe).erro);
+
+  s = rodar(NAS, ['sudo tailscale up'], s).s;
+  assert.equal(rodar(NAS, ['tailscale ip -4'], s).texto, '100.101.102.103');
+  assert.equal(abrir({ ...s, rua: true }, longe).status, 400);
+  assert.match(rodar(NAS, ['sudo docker exec nuvem php occ'], s).texto, /Console has to be/);
+
+  const occ = 'php occ config:system:set trusted_domains 1 --value=100.101.102.103';
+  for (const quem of ['-u www-data', '--user www-data']) {
+    let t = rodar(NAS, [`sudo docker exec ${quem} nuvem ${occ}`], s).s;
+    assert.equal(abrir({ ...t, rua: true }, longe).app, 'nextcloud', quem);
+    assert.ok(abrir({ ...t, rua: true }, casa).erro, 'o endereço de casa continua só em casa');
+    t = iniciar(t, NAS);
+    assert.equal(abrir({ ...t, rua: true }, longe).app, 'nextcloud', 'volta depois de reiniciar');
+    t = rodar(NAS, ['sudo tailscale down'], t).s;
+    assert.ok(abrir({ ...t, rua: true }, longe).erro);
+    assert.equal(abrir(t, casa).app, 'nextcloud');
+  }
+});
+
+test('cada pedido de cliente mostra a novidade no meio do guia, em uma página que existe', () => {
+  for (const x of MISSOES.filter(x => x.cliente)) {
+    const m = montar(x.pronta);
+    const vistos = passos(novo(m), m, x).map(p => p.caderno);
+    assert.ok(vistos.includes(x.ensina.pagina), x.id);
+    for (const p of vistos.filter(Boolean))
+      assert.ok(
+        PAGINAS.some(y => y.id === p),
+        p,
+      );
   }
 });
 
@@ -893,7 +948,10 @@ const novoM = () =>
 test('seguir o roteiro do mini PC e do Mac completa cada objetivo', () => {
   const lab = montar('m3080 so4-16 nvme');
   const casos = Object.keys(DISTROS)
-    .map(d => ['lab', lab, novo(lab, d)])
+    .flatMap(d => [
+      ['lab', lab, novo(lab, d)],
+      ['cluz', lab, novo(lab, d)],
+    ])
     .concat([
       ['macia', MAC, novoM()],
       ['macdocker', MAC, novoM()],

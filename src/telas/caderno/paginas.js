@@ -7,6 +7,7 @@ import { MAC_CHIPS } from '../../regras/mac.js';
 import { consumo, energiaMes, fonteMinima, instalar, preco } from '../../regras/montagem.js';
 import { custoMes } from '../../regras/nuvem.js';
 import { peca } from '../../regras/pecas.js';
+import { DATA_PRECOS } from '../../regras/precos.js';
 import {
   AZUL,
   CEU,
@@ -672,7 +673,7 @@ export const PAGINAS = [
       );
     },
     x: diz`<p>Watt é o ritmo do gasto de energia. Some tudo e <mark>deixe uns 40% de folga</mark>: a placa de vídeo tem picos bem acima da média, e fonte no limite esquenta e desliga.</p><p>Fonte grande não gasta mais luz. Ela só entrega o que o PC pede.</p><p><b>80 Plus</b> mede o desperdício. Uma Gold aproveita perto de 90% do que tira da tomada. O resto vira calor.</p><p>Em servidor ligado o mês inteiro, watt vira conta. O PC do desenho custaria uns R$ ${num(energiaMes(EXEMPLO))} por mês.</p>`,
-    n: diz('Conta: 40% da carga, kWh a R$ 0,90. Com impostos, a média de 2026 passa de R$ 1.'),
+    n: diz('Conta: 40% da carga, kWh a R$ 1. É a mediana da ANEEL, R$ 0,81, mais uns impostos.'),
   },
 
   {
@@ -853,44 +854,102 @@ export const PAGINAS = [
     ),
   },
   {
+    id: 'tailscale',
+    s: 4,
+    t: diz('Tailscale: alcançar a sua casa da rua'),
+    d: () =>
+      svg(
+        430,
+        diz('O notebook na rua fala direto com o servidor de casa, por um túnel criptografado'),
+        cx(14, 60, 214, 170, '#eef6ef'),
+        meio(121, 44, diz('sua casa'), { t: 25 }),
+        cx(40, 90, 84, 104, CINZA),
+        lista(3, i => cx(50, 102 + i * 28, 64, 18, CEU, { l: 1.6, r: 2 })),
+        meio(82, 218, diz('servidor'), { t: 19 }),
+        cx(158, 132, 54, 30, SOL, { l: 2 }),
+        risco([
+          [172, 132],
+          [168, 112],
+        ]),
+        risco([
+          [198, 132],
+          [202, 112],
+        ]),
+        meio(185, 218, diz('roteador'), { t: 19 }),
+        meio(424, 44, diz('na rua, no 4G'), { t: 25 }),
+        cx(372, 108, 104, 66, CEU),
+        cx(358, 178, 132, 12, CINZA, { l: 2 }),
+        meio(424, 218, diz('notebook'), { t: 19 }),
+        risco(
+          [
+            [126, 122],
+            [250, 96],
+            [370, 128],
+          ],
+          { c: VERDE, l: 9 },
+        ),
+        risco(
+          [
+            [126, 122],
+            [250, 96],
+            [370, 128],
+          ],
+          { c: MATO, l: 4 },
+        ),
+        meio(308, 84, diz('túnel criptografado'), { c: VERDE, t: 20 }),
+        meio(82, 262, '100.101.102.103', { c: AZUL, t: 20 }),
+        meio(424, 262, '100.88.14.7', { c: AZUL, t: 20 }),
+        cx(176, 296, 172, 46, '#f4f7fb'),
+        meio(262, 326, 'Tailscale', { t: 23 }),
+        seta(180, 294, 112, 270, { l: 2 }),
+        seta(344, 294, 396, 270, { l: 2 }),
+        meio(262, 372, diz('só apresenta um ao outro:'), { t: 21 }),
+        meio(262, 398, diz('os seus arquivos não passam por ele abertos'), { c: RUBRO, t: 21 }),
+      ),
+    x: diz(
+      '<p>Em casa, o seu servidor tem um endereço como 192.168.0.50. Ele <mark>só existe dentro da sua rede</mark>. Da rua, ninguém chega nele.</p><p>O <b>Tailscale</b> junta os seus aparelhos em uma rede particular. Cada um ganha um endereço que começa com 100 e funciona de qualquer lugar.</p><p>A conversa vai criptografada, direto de um aparelho ao outro sempre que dá. O roteador continua com as portas fechadas.</p><p>É diferente de pôr um site no ar: aqui só entra quem está na sua conta.</p>',
+    ),
+    n: diz('tailscale status mostra quem está na rede. tailscale ip -4 mostra o endereço deste.'),
+  },
+  {
     id: 'nuvem',
     s: 4,
     t: diz('Comprar ou alugar'),
     d: () => {
-      const X = m => 60 + m * 36;
-      const Y = r => 350 - r / 60;
+      const X = m => 60 + m * 18;
+      const Y = r => 350 - r / 135;
       return svg(
         430,
         diz`Comprar empata com alugar em uns ${num(EMPATE)} meses`,
         seta(60, 350, 505, 350),
         seta(60, 350, 60, 40),
         tx(74, 40, diz('reais gastos')),
-        lista(4, i => meio(X((i + 1) * 3), 376, `${(i + 1) * 3}`, { t: 20 })),
+        lista(4, i => meio(X((i + 1) * 6), 376, `${(i + 1) * 6}`, { t: 20 })),
         meio(280, 404, diz('meses')),
         risco(
           [
             [X(0), Y(0)],
-            [X(11.4), Y(ALUGAR * 11.4)],
+            [X(24), Y(ALUGAR * 24)],
           ],
           { c: RUBRO, l: 4.5 },
         ),
         risco(
           [
             [X(0), Y(preco(COMPRA))],
-            [X(12), Y(preco(COMPRA) + LUZ_MES * 12)],
+            [X(24), Y(preco(COMPRA) + LUZ_MES * 24)],
           ],
           { c: VERDE, l: 4.5 },
         ),
         bola(X(EMPATE), Y(ALUGAR * EMPATE), 9, SOL),
         tx(X(EMPATE) + 16, Y(ALUGAR * EMPATE) + 34, diz`empata em ${num(EMPATE)} meses`, { t: 23 }),
-        tx(X(3.6), Y(ALUGAR * 2.2), diz('alugar GPU, 8 h por dia'), { c: RUBRO }),
+        tx(X(6), Y(ALUGAR * 3), diz('alugar GPU, 8 h por dia'), { c: RUBRO }),
         tx(X(0.3), Y(preco(COMPRA)) - 14, diz('comprar'), { c: VERDE, t: 23 }),
       );
     },
     x: diz(
-      `<p><b>On-premise</b> é o servidor que fica com você. Paga uma vez, e depois só luz e manutenção.</p><p><b>Nuvem</b> é alugar no data center dos outros. Começa em minutos e <mark>paga enquanto usa</mark>, mas a conta não para se você esquecer ligado.</p><p>Uso de vez em quando: alugue. Uso todo dia, o ano inteiro: comprar costuma sair mais barato.</p><p>Também pesa o que não é dinheiro: na nuvem alguém troca o disco queimado por você. Em casa, os dados não saem do lugar.</p>`,
+      `<p><b>On-premise</b> é o servidor que fica com você. Paga uma vez, e depois só luz e manutenção.</p><p><b>Nuvem</b> é alugar no data center dos outros. Começa em minutos e <mark>paga enquanto usa</mark>, mas a conta não para se você esquecer ligado.</p><p>Uso de vez em quando: alugue. Uso todo dia, por mais de um ano: comprar costuma sair mais barato.</p><p>Também pesa o que não é dinheiro: na nuvem alguém troca o disco queimado por você. Em casa, os dados não saem do lugar.</p>`,
     ),
-    n: diz`Preços do simulador: PC com RTX 3090 por R$ ${num(preco(COMPRA))}, GPU A10 a R$ ${num(ALUGAR)} por mês.`,
+    n: diz`Preços de referência de ${DATA_PRECOS}: PC com RTX 3090 por R$ ${num(preco(COMPRA))}, GPU A10 a R$ ${num(ALUGAR)} por mês.`,
   },
   {
     id: 'cluster',

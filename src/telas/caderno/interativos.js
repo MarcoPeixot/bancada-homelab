@@ -60,7 +60,7 @@ const METRICAS = [
   ],
   [diz('IA de 8B'), g => rodar({ ...base, gpu1: g }, MODELOS.m8).tps, 'tokens/s', AZUL],
   [diz('Energia'), g => g.watts, 'W', RUBRO],
-  [diz('Preço no jogo'), g => g.preco, 'reais', '#8fa1b5'],
+  [diz('Preço de referência'), g => g.preco, 'reais', '#8fa1b5'],
 ];
 
 export const comparar = (a, b) =>

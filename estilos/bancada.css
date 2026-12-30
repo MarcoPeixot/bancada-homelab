@@ -257,6 +257,29 @@
 .peca[aria-pressed='true'] small {
   color: #14171c;
 }
+/* o preço de referência: a loja embaixo da peça, porque link não cabe dentro de botão */
+.oferta {
+  display: grid;
+}
+.oferta .origem {
+  font-size: 13px;
+  line-height: 1.35;
+  color: #3c4a60;
+  padding: 0 14px;
+}
+.oferta .origem a {
+  display: inline-block;
+  padding: 5px 0;
+}
+.referencia {
+  font-size: 14px;
+  line-height: 1.4;
+  color: #3c4a60;
+}
+:is(.origem, .referencia) a {
+  color: var(--azul);
+  text-underline-offset: 3px;
+}
 .posta {
   display: flex;
   align-items: center;

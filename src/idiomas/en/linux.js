@@ -207,8 +207,8 @@ export default {
   'Para ver qual programa usa cada porta, coloque sudo na frente.':
     'To see which program uses each port, put sudo in front.',
   'Diga o endereço: curl localhost': 'Give it an address: curl localhost',
-  'O simulador não acessa a internet. Aqui o curl fala com esta máquina e baixa o instalador do Ollama.':
-    "The simulator doesn't access the internet. Here curl talks to this machine and downloads the Ollama installer.",
+  'O simulador não acessa a internet. Aqui o curl fala com esta máquina e baixa os instaladores do Ollama, do uv e do Tailscale.':
+    "The simulator doesn't access the internet. Here curl talks to this machine and downloads the installers for Ollama, uv and Tailscale.",
   'O nginx está parado. Veja por que com: systemctl status nginx':
     'nginx is stopped. See why with: systemctl status nginx',
   'Nada responde na porta 80. Falta instalar um servidor web, como o nginx.':
@@ -927,4 +927,28 @@ You can also use | > >> < && || ; $( ) * { }, variables, if, for, while, functio
   'O smb.conf diz read only.': 'smb.conf says read only.',
   'A pasta é do {0}, e você entrou como {1}.':
     'The folder belongs to {0}, and you signed in as {1}.',
+  '#!/bin/sh\n# This script detects the current operating system, and installs Tailscale.\n# (versão curta do simulador)\ninstalar-tailscale\n':
+    '#!/bin/sh\n# This script detects the current operating system, and installs Tailscale.\n# (short version for the simulator)\ninstalar-tailscale\n',
+  'Ele não está na loja do sistema. O instalador oficial soma o repositório certo: curl -fsSL https://tailscale.com/install.sh | sh':
+    'It is not in the system store. The official installer adds the right repository: curl -fsSL https://tailscale.com/install.sh | sh',
+  'Falta instalar: curl -fsSL https://tailscale.com/install.sh | sh':
+    'You still need to install it: curl -fsSL https://tailscale.com/install.sh | sh',
+  'O php está dentro do contêiner do Nextcloud. Chame assim: docker exec -u www-data nuvem php occ':
+    'php is inside the Nextcloud container. Call it like this: docker exec -u www-data nuvem php occ',
+  'liga os seus aparelhos em uma rede particular': 'joins your devices into a private network',
+  'O serviço está parado. Ligue com: sudo systemctl enable --now tailscaled':
+    'The service is stopped. Start it with: sudo systemctl enable --now tailscaled',
+  'No Linux de verdade, você abre esse link e entra com a sua conta. Aqui o simulador entrou por você, e o seu notebook já estava nela.':
+    'On a real Linux, you open that link and sign in to your account. Here the simulator signed in for you, and your laptop was already in it.',
+  'Falta entrar na conta: sudo tailscale up': 'You still need to sign in: sudo tailscale up',
+  'O simulador tem estes quatro.': 'The simulator has these four.',
+  'Aqui o php só roda o occ, que é a administração do Nextcloud.':
+    'Here php only runs occ, the Nextcloud admin tool.',
+  'Entre como o usuário do servidor web: docker exec -u www-data ...':
+    'Run it as the web server user: docker exec -u www-data ...',
+  'occ: fora do simulador': 'occ: not in the simulator',
+  'Aqui ele autoriza um endereço: php occ config:system:set trusted_domains 1 --value=ENDEREÇO':
+    'Here it authorizes an address: php occ config:system:set trusted_domains 1 --value=ADDRESS',
+  'Tempo esgotado. {0} só existe na rede da sua casa, e o notebook está na rua, no 4G.':
+    'Timed out. {0} only exists on your home network, and the laptop is out, on 4G.',
 };

@@ -24,7 +24,6 @@ export default {
   'Jogo em 1440p': 'Gaming at 1440p',
   'IA de 8B': '8B model',
   Energia: 'Power',
-  'Preço no jogo': 'In-game price',
   'Régua com {0} valores possíveis': 'Ruler with {0} possible values',
   '{0} valores possíveis entre -1 e 1': '{0} possible values between -1 and 1',
   'peso original: {0}': 'original weight: {0}',
@@ -234,8 +233,6 @@ export default {
   '{0} × 1,4 = {1} W': '{0} × 1.4 = {1} W',
   '<p>Watt é o ritmo do gasto de energia. Some tudo e <mark>deixe uns 40% de folga</mark>: a placa de vídeo tem picos bem acima da média, e fonte no limite esquenta e desliga.</p><p>Fonte grande não gasta mais luz. Ela só entrega o que o PC pede.</p><p><b>80 Plus</b> mede o desperdício. Uma Gold aproveita perto de 90% do que tira da tomada. O resto vira calor.</p><p>Em servidor ligado o mês inteiro, watt vira conta. O PC do desenho custaria uns R$ {0} por mês.</p>':
     "<p>Watts are the rate at which energy is used. Add everything up and <mark>leave about 40% of headroom</mark>: the graphics card has peaks well above its average, and a power supply at its limit heats up and shuts off.</p><p>A big power supply doesn't use more electricity. It only delivers what the PC asks for.</p><p><b>80 Plus</b> measures waste. A Gold one makes use of close to 90% of what it draws from the outlet. The rest becomes heat.</p><p>On a server that's on all month, watts become a bill. The PC in the drawing would cost about R$ {0} a month.</p>",
-  'Conta: 40% da carga, kWh a R$ 0,90. Com impostos, a média de 2026 passa de R$ 1.':
-    'The math: 40% load, R$ 0.90 per kWh. With taxes, the 2026 average is over R$ 1.',
   'Kernel, distro e shell': 'Kernel, distro and shell',
   'Camadas: peças, kernel, programas da distro, shell e você':
     'Layers: parts, kernel, distro programs, shell and you',
@@ -302,10 +299,8 @@ export default {
   'empata em {0} meses': 'even in {0} months',
   'alugar GPU, 8 h por dia': 'rent a GPU, 8 h a day',
   comprar: 'buy',
-  '<p><b>On-premise</b> é o servidor que fica com você. Paga uma vez, e depois só luz e manutenção.</p><p><b>Nuvem</b> é alugar no data center dos outros. Começa em minutos e <mark>paga enquanto usa</mark>, mas a conta não para se você esquecer ligado.</p><p>Uso de vez em quando: alugue. Uso todo dia, o ano inteiro: comprar costuma sair mais barato.</p><p>Também pesa o que não é dinheiro: na nuvem alguém troca o disco queimado por você. Em casa, os dados não saem do lugar.</p>':
-    "<p><b>On-premise</b> is the server you keep with you. You pay once, and after that only electricity and maintenance.</p><p>The <b>cloud</b> is renting in someone else's data center. You start in minutes and <mark>pay while you use it</mark>, but the bill doesn't stop if you forget to turn it off.</p><p>Use it now and then: rent. Use it every day, all year long: buying usually comes out cheaper.</p><p>Things other than money count too: in the cloud, someone swaps the dead drive for you. At home, the data never leaves the place.</p>",
-  'Preços do simulador: PC com RTX 3090 por R$ {0}, GPU A10 a R$ {1} por mês.':
-    'Simulator prices: PC with an RTX 3090 for R$ {0}, A10 GPU for R$ {1} a month.',
+  '<p><b>On-premise</b> é o servidor que fica com você. Paga uma vez, e depois só luz e manutenção.</p><p><b>Nuvem</b> é alugar no data center dos outros. Começa em minutos e <mark>paga enquanto usa</mark>, mas a conta não para se você esquecer ligado.</p><p>Uso de vez em quando: alugue. Uso todo dia, por mais de um ano: comprar costuma sair mais barato.</p><p>Também pesa o que não é dinheiro: na nuvem alguém troca o disco queimado por você. Em casa, os dados não saem do lugar.</p>':
+    "<p><b>On-premise</b> is the server you keep with you. You pay once, and after that only electricity and maintenance.</p><p>The <b>cloud</b> is renting in someone else's data center. You start in minutes and <mark>pay while you use it</mark>, but the bill doesn't stop if you forget to turn it off.</p><p>Use it now and then: rent. Use it every day, for more than a year: buying usually comes out cheaper.</p><p>Things other than money count too: in the cloud, someone swaps the dead drive for you. At home, the data never leaves the place.</p>",
   'O que é um cluster': 'What a cluster is',
   'Um master ligado a um switch, e o switch ligado a quatro workers':
     'A master connected to a switch, and the switch connected to four workers',
@@ -518,4 +513,23 @@ def soma(n):
   errado: 'wrong',
   certo: 'right',
   pede: 'asks',
+  'Preço de referência': 'Reference price',
+  'Conta: 40% da carga, kWh a R$ 1. É a mediana da ANEEL, R$ 0,81, mais uns impostos.':
+    'Bill: 40% load, R$ 1 per kWh. That is the ANEEL median, R$ 0.81, plus some taxes.',
+  'Tailscale: alcançar a sua casa da rua': 'Tailscale: reach your home from outside',
+  'O notebook na rua fala direto com o servidor de casa, por um túnel criptografado':
+    'The laptop outside talks straight to the server at home, through an encrypted tunnel',
+  'sua casa': 'your home',
+  roteador: 'router',
+  'na rua, no 4G': 'out, on 4G',
+  notebook: 'laptop',
+  'túnel criptografado': 'encrypted tunnel',
+  'só apresenta um ao outro:': 'only introduces them:',
+  'os seus arquivos não passam por ele abertos': 'it never sees your files in the clear',
+  '<p>Em casa, o seu servidor tem um endereço como 192.168.0.50. Ele <mark>só existe dentro da sua rede</mark>. Da rua, ninguém chega nele.</p><p>O <b>Tailscale</b> junta os seus aparelhos em uma rede particular. Cada um ganha um endereço que começa com 100 e funciona de qualquer lugar.</p><p>A conversa vai criptografada, direto de um aparelho ao outro sempre que dá. O roteador continua com as portas fechadas.</p><p>É diferente de pôr um site no ar: aqui só entra quem está na sua conta.</p>':
+    '<p>At home, your server has an address like 192.168.0.50. It <mark>only exists inside your network</mark>. From outside, nobody gets to it.</p><p><b>Tailscale</b> joins your devices into a private network. Each one gets an address that starts with 100 and works from anywhere.</p><p>The traffic is encrypted, straight from one device to the other whenever possible. The router keeps its ports closed.</p><p>It is not like putting a site online: only those in your account get in.</p>',
+  'tailscale status mostra quem está na rede. tailscale ip -4 mostra o endereço deste.':
+    'tailscale status shows who is on the network. tailscale ip -4 shows the address of this one.',
+  'Preços de referência de {0}: PC com RTX 3090 por R$ {1}, GPU A10 a R$ {2} por mês.':
+    'Reference prices from {0}: PC with an RTX 3090 for R$ {1}, A10 GPU for R$ {2} a month.',
 };

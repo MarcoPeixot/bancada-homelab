@@ -44,6 +44,28 @@ export function portas(s, menos) {
 
 export const ipDe = s => s.ip ?? (s.vm ? '203.0.113.25' : '192.168.0.50');
 
+/** O endereço na rede do Tailscale, que vale em qualquer lugar. null se ele não está ligado. */
+export const ipTail = s => (s.servicos.tailscaled?.on && s.tail) || null;
+
+/** Por qual rede o navegador chega ao servidor. s.rua: o notebook está fora de casa. */
+function redeAte(s, host) {
+  const t = ipTail(s);
+  if (t && (host === t || (s.rua && host === s.host))) return 'tailscale';
+  return !s.rua && [ipDe(s), s.host, s.host + '.local'].includes(host) ? 'casa' : null;
+}
+
+const naoAchei = (s, host) => ({
+  erro:
+    s.rua && [ipDe(s), s.host, s.host + '.local'].includes(host)
+      ? diz`Tempo esgotado. ${host} só existe na rede da sua casa, e o notebook está na rua, no 4G.`
+      : diz('Não encontrado. Este navegador só enxerga o seu servidor: ') + (ipTail(s) ?? ipDe(s)),
+});
+
+/** O Nextcloud só atende pelos endereços que estão em trusted_domains. O da casa entrou na instalação. */
+export const confia = (s, k, host) =>
+  (k.env.NEXTCLOUD_TRUSTED_DOMAINS ?? '').split(' ').includes(host) ||
+  (porDentro(s, k).arquivos['/var/www/html/config/config.php'] ?? '').includes(`'${host}'`);
+
 /** python3 -m http.server */
 function servirPasta(s, raiz, rota) {
   let q = caminho(s, `${raiz}/${rota}`);
@@ -202,16 +224,17 @@ export function acessar(s, endereco) {
       ),
     };
   }
-  if (!aqui && ![ipDe(s), s.host, s.host + '.local'].includes(host)) {
-    return { erro: diz('Não encontrado. Este navegador só enxerga o seu servidor: ') + ipDe(s) };
-  }
-  if (s.vm && !s.grupo.includes(+porta)) {
+  const rede = redeAte(s, host);
+  if (!aqui && !rede) return naoAchei(s, host);
+  if (s.vm && rede !== 'tailscale' && !s.grupo.includes(+porta)) {
     return {
       erro: diz`Tempo esgotado. O grupo de segurança da nuvem não libera a porta ${porta}.`,
     };
   }
+  // o Tailscale põe as regras dele antes das do ufw
   if (
     s.fw.ativo &&
+    rede !== 'tailscale' &&
     !s.fw.portas.includes(+porta) &&
     !portas(s).some(p => p.porta === +porta && p.caixa)
   ) {
@@ -225,6 +248,9 @@ export function acessar(s, endereco) {
     };
   }
   const r = responder(s, +porta, rota);
+  if (r.app === 'nextcloud' && rede === 'tailscale' && !confia(s, alvo.caixa, host)) {
+    return { status: 400, app: 'dominio', html: '', host };
+  }
   return r.status
     ? r
     : r.vazia
@@ -259,9 +285,7 @@ export function compartilhadas(t) {
 }
 
 function abrirPasta(s, host, nome) {
-  if (![ipDe(s), s.host, s.host + '.local'].includes(host)) {
-    return { erro: diz('Não encontrado. Este navegador só enxerga o seu servidor: ') + ipDe(s) };
-  }
+  if (!redeAte(s, host)) return naoAchei(s, host);
   if ((s.vm && !s.grupo.includes(445)) || (s.fw.ativo && !s.fw.portas.includes(445))) {
     return {
       erro: diz('Tempo esgotado. O firewall do servidor não libera a porta 445, que é a do Samba.'),

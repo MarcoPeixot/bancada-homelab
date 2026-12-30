@@ -91,6 +91,7 @@ export const PACOTES = {
   'aws-cli': { mb: 55 },
   boto3: { mb: 6 },
   'aws-emulator': { mb: 90 },
+  tailscale: { mb: 32, servico: 'tailscaled' },
 };
 
 export const nomePacote = (s, k) => distro(s).nomes[k] ?? k;

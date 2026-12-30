@@ -29,6 +29,8 @@ const EXIGE = {
   testparm: 'samba',
   'nvidia-ctk': 'nvidia-container-toolkit',
   uvx: 'uv',
+  tailscale: 'tailscale',
+  php: 'php',
   git: 'git',
   python3: 'python',
   python: 'python',
@@ -145,6 +147,8 @@ const NOMES_DISTRO = {
   initdb: s => s.distro === 'arch',
   'instalar-ollama': () => false,
   'instalar-uv': () => false,
+  'instalar-tailscale': () => false,
+  php: s => !!s.caixa,
 };
 
 // O que a imagem de um contêiner não traz: ela vem só com o programa dela e o básico de arquivos.
@@ -191,6 +195,11 @@ const INSTRUCAO = {
       ? diz`O Ollama está dentro do contêiner. Chame assim: docker exec -it ${S.caixaOllama(s).nome} ollama list`
       : diz('Falta instalar: curl -fsSL https://ollama.com/install.sh | sh'),
   uvx: () => diz('Falta instalar: curl -LsSf https://astral.sh/uv/install.sh | sh'),
+  tailscale: () => diz('Falta instalar: curl -fsSL https://tailscale.com/install.sh | sh'),
+  php: () =>
+    diz(
+      'O php está dentro do contêiner do Nextcloud. Chame assim: docker exec -u www-data nuvem php occ',
+    ),
 };
 
 function faltando(c, n) {
@@ -806,6 +815,10 @@ export function completar(s, linha) {
 export function visitar(s0, endereco) {
   const s = structuredClone(s0);
   const r = S.acessar(s, endereco);
+  // da rua: abriu, o Nextcloud recusou o endereço, ou nem chegou
+  if (s.rua) {
+    s.visto[r.status === 200 ? 'deFora' : r.app === 'dominio' ? 'dominio' : 'rua'] = true;
+  }
   if (r.status === 200) {
     s.visto.navegador = true;
     if (s.visto.kmorreu) s.visto.kdepois = true;

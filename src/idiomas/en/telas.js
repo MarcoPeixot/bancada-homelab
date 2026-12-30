@@ -95,11 +95,9 @@ export default {
     ' The AI speed is an estimate: memory bandwidth × 60% ÷ model size, in Q4 with 8 thousand tokens of context.',
   ' A resposta acima é um texto pronto, escrito no ritmo calculado.':
     ' The answer above is a ready-made text, written at the calculated pace.',
-  ' Os preços são valores do simulador, não cotação.': ' Prices are simulator values, not quotes.',
   'Abrir o terminal': 'Open the terminal',
   '{0} respondendo a {1} tokens/s': '{0} answering at {1} tokens/s',
   '{0} ms até o Brasil': '{0} ms to Brazil',
-  'preço base': 'base price',
   ', {0} GB de VRAM': ', {0} GB of VRAM',
   '{0} h por dia': '{0} h a day',
   '{0} por mês': '{0} a month',
@@ -508,4 +506,20 @@ export default {
     "The system works in the emulator. In a real account the commands are almost the same, and that's where permissions and pay-per-use come in.",
   'As máquinas estão trabalhando juntas.': 'The machines are working together.',
   'Agora a máquina é sua.': 'Now the machine is yours.',
+  '<p class="referencia">Preços de referência, à vista, vistos em {0}. O link mostra o de hoje.</p>':
+    '<p class="referencia">Reference prices in Brazil, paid up front, seen on {0}. The link shows today\'s price.</p>',
+  '{0} aprovou a máquina': '{0} approved the machine',
+  ' Os preços são de referência, vistos em lojas em {0}.':
+    ' Prices are for reference, seen in Brazilian stores on {0}.',
+  '<p class="referencia">Preços de tabela da <a href="https://aws.amazon.com/ec2/pricing/on-demand/" target="_blank" rel="noopener">AWS</a> em {0}, com o dólar a {1} e sem impostos. A A100 é do <a href="https://cloud.google.com/products/compute/pricing/accelerator-optimized" target="_blank" rel="noopener">Google Cloud</a>, e fora dos Estados Unidos o preço dela é estimado.</p>':
+    '<p class="referencia">List prices from <a href="https://aws.amazon.com/ec2/pricing/on-demand/" target="_blank" rel="noopener">AWS</a> on {0}, with the dollar at {1} and no taxes. The A100 is from <a href="https://cloud.google.com/products/compute/pricing/accelerator-optimized" target="_blank" rel="noopener">Google Cloud</a>, and its price outside the United States is an estimate.</p>',
+  '<p class="referencia">O preço de partida de cada chip é o da <a href="https://www.apple.com/br/shop/buy-mac/mac-mini" target="_blank" rel="noopener">loja da Apple</a> em {0}. O que cada opção acrescenta é estimativa.</p>':
+    '<p class="referencia">The starting price of each chip is from the <a href="https://www.apple.com/br/shop/buy-mac/mac-mini" target="_blank" rel="noopener">Apple store in Brazil</a> on {0}. What each option adds is an estimate.</p>',
+  ' Você aprende: {0}.': ' You learn: {0}.',
+  '<div class="app"><h4>Acesso por um endereço não autorizado</h4><p>O Nextcloud recebeu o pedido, mas {0} não está na lista dele. Quem administra o servidor precisa somar esse endereço em <code>trusted_domains</code>, no config.php.</p></div>':
+    '<div class="app"><h4>Access through untrusted domain</h4><p>Nextcloud got the request, but {0} is not on its list. Whoever runs the server needs to add this address to <code>trusted_domains</code>, in config.php.</p></div>',
+  'Ver preço: {0}': 'See price: {0}',
+  'Na rua, no 4G': 'Out, on 4G',
+  'Em casa, no Wi-Fi': 'At home, on Wi-Fi',
+  'Novidade: {0}': 'New: {0}',
 };

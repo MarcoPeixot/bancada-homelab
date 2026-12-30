@@ -24,6 +24,9 @@ export const BAIXAR = {
     'deb https://nvidia.github.io/libnvidia-container/stable/deb/$(ARCH) /\n',
   [REPO_NVIDIA + 'stable/rpm/nvidia-container-toolkit.repo']:
     '[nvidia-container-toolkit]\nname=nvidia-container-toolkit\nbaseurl=https://nvidia.github.io/libnvidia-container/stable/rpm/$basearch\nenabled=1\n',
+  'tailscale.com/install.sh': diz(
+    '#!/bin/sh\n# This script detects the current operating system, and installs Tailscale.\n# (versão curta do simulador)\ninstalar-tailscale\n',
+  ),
   'astral.sh/uv/install.sh': diz(
     '#!/bin/sh\n# instala o uv, que roda programas em Python sem mexer no sistema\n# (versão curta do simulador)\ninstalar-uv\n',
   ),
@@ -43,7 +46,10 @@ export const REINICIAR = diz(
  * um erro pronto.
  */
 /** O que não está no repositório da distribuição: vem de um arquivo baixado ou de outra loja. */
-const foraDoRepo = (s, k) => k === 'aws-emulator' || (k === 'aws-cli' && s.distro === 'ubuntu');
+const foraDoRepo = (s, k) =>
+  k === 'aws-emulator' ||
+  (k === 'aws-cli' && s.distro === 'ubuntu') ||
+  (k === 'tailscale' && s.distro !== 'arch');
 
 export function resolver(c, nomes, naoAchei) {
   const { s } = c;
@@ -85,9 +91,13 @@ export function resolver(c, nomes, naoAchei) {
           ? diz(
               'Ele não está na loja do sistema. Baixe o pacote no site da AWS e instale o arquivo.',
             )
-          : diz(
-              'No Ubuntu 24.04 o comando aws vem pela loja snap: sudo snap install aws-cli --classic',
-            ),
+          : n === 'tailscale'
+            ? diz(
+                'Ele não está na loja do sistema. O instalador oficial soma o repositório certo: curl -fsSL https://tailscale.com/install.sh | sh',
+              )
+            : diz(
+                'No Ubuntu 24.04 o comando aws vem pela loja snap: sudo snap install aws-cli --classic',
+              ),
         100,
       );
     }

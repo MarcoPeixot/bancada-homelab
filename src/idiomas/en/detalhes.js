@@ -552,4 +552,24 @@ export default {
   'Hugging Face: o lote contínuo do zero (em inglês)':
     'Hugging Face: continuous batching from first principles',
   'Artigo do vLLM: memória em páginas (em inglês)': 'vLLM paper: paged memory',
+  'O que ele usa por baixo': 'What it uses underneath',
+  '<p>Uma <b>VPN</b> é uma rede particular que passa por dentro da internet. O Tailscale usa o <b>WireGuard</b>, um protocolo aberto que criptografa a conversa entre dois aparelhos. Em vez de todo mundo passar por um servidor no meio, cada aparelho fala direto com o outro.</p>':
+    '<p>A <b>VPN</b> is a private network that runs inside the internet. Tailscale uses <b>WireGuard</b>, an open protocol that encrypts the traffic between two devices. Instead of everyone going through a server in the middle, each device talks straight to the other.</p>',
+  'Quem guarda a chave': 'Who keeps the key',
+  '<p>Cada aparelho cria o próprio par de chaves. A pública vai para o servidor de coordenação do Tailscale, que a entrega aos seus outros aparelhos. A <b>privada nunca sai</b> do aparelho, então a empresa não consegue ler o que passa.</p>':
+    '<p>Each device makes its own pair of keys. The public one goes to the Tailscale coordination server, which hands it to your other devices. The <b>private one never leaves</b> the device, so the company cannot read what goes through.</p>',
+  'Como atravessa o roteador': 'How it gets through the router',
+  '<p>O roteador de casa barra quem chega de fora, mas deixa voltar a resposta de quem saiu. O Tailscale faz os dois lados saírem ao mesmo tempo, e cada um parece a resposta do outro. Quando a rede não deixa, a conversa passa por um repetidor, o <b>DERP</b>. Fica mais lenta e continua criptografada.</p>':
+    '<p>The home router blocks whoever comes from outside, but lets in the reply to something that went out. Tailscale makes both sides go out at the same time, so each one looks like the reply to the other. When the network does not allow it, the traffic goes through a relay, <b>DERP</b>. It gets slower and stays encrypted.</p>',
+  'De onde vêm os endereços 100': 'Where the 100 addresses come from',
+  '<p>Vão de 100.64.0.0 a 100.127.255.255, uma faixa reservada para operadoras de internet. Por isso não batem com os 192.168 e os 10 das redes de casa. O endereço fica com o aparelho mesmo quando ele troca do Wi-Fi para o 4G.</p>':
+    '<p>They go from 100.64.0.0 to 100.127.255.255, a range set aside for internet providers. That is why they do not clash with the 192.168 and 10 of home networks. The address stays with the device even when it switches from Wi-Fi to 4G.</p>',
+  '<p>Só entra quem está na sua rede. Para o bairro ver o cardápio da padaria, o site precisa estar na internet de verdade. O plano Personal é gratuito e aceita até seis pessoas, na consulta de 29/12/2026.</p>':
+    "<p>Only those in your network get in. For the neighborhood to see the bakery's menu, the site has to be on the real internet. The Personal plan is free and takes up to six people, as checked on December 29, 2026.</p>",
+  'Tailscale: o que é (em inglês)': 'Tailscale: what it is',
+  'Tailscale: como funciona (em inglês)': 'Tailscale: how it works',
+  'Tailscale: como atravessa o roteador (em inglês)': 'Tailscale: how it gets through the router',
+  'Tailscale: os endereços 100 (em inglês)': 'Tailscale: the 100 addresses',
+  'Tailscale: planos (em inglês)': 'Tailscale: plans',
+  'WireGuard: página oficial (em inglês)': 'WireGuard: official page',
 };

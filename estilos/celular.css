@@ -265,6 +265,12 @@
   #assistente input {
     font-size: 16px;
   }
+  #barra {
+    flex-wrap: wrap;
+  }
+  #onde {
+    flex-basis: 100%;
+  }
   .barra {
     grid-template-columns: 1fr auto;
   }

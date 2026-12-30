@@ -13,8 +13,9 @@ import {
   instalar,
   remover,
 } from '../src/regras/montagem.js';
-import { REGIOES, TAMANHOS, avaliarNuvem } from '../src/regras/nuvem.js';
-import { peca } from '../src/regras/pecas.js';
+import { DOLAR, REGIOES, TAMANHOS, avaliarNuvem, custoMes } from '../src/regras/nuvem.js';
+import { PECAS, peca } from '../src/regras/pecas.js';
+import { PRECOS } from '../src/regras/precos.js';
 import { noIdioma } from './no-idioma.js';
 
 const montar = ids =>
@@ -42,6 +43,23 @@ test('todo objetivo tem solução dentro do orçamento', () => {
   for (const { id, mes, mac } of MISSOES) {
     if (!mes && !mac) assert.ok(passa(montar(SOLUCOES[id]), id), id);
   }
+});
+
+test('toda peça à venda diz de onde veio o preço', () => {
+  assert.deepEqual(Object.keys(PRECOS).sort(), PECAS.map(p => p.id).sort());
+  for (const p of PECAS) {
+    const { url, loja, nota } = PRECOS[p.id];
+    assert.ok(url ? /^https:\/\//.test(url) && loja : nota, p.id);
+    assert.ok(p.preco > 0, p.id);
+  }
+});
+
+test('nuvem: o disco e a hora seguem o preço da região', () => {
+  const v = { tamanho: 'p', horas: 24, disco: 20 };
+  const [sp, us] = ['sp', 'us'].map(regiao => custoMes({ ...v, regiao }));
+  assert.ok(sp > us);
+  // 0,0376 dólar por hora, 720 horas, mais 20 GB a 0,08
+  assert.equal(us.toFixed(2), ((0.0376 * 720 + 20 * 0.08) * DOLAR).toFixed(2));
 });
 
 test('a solução de um objetivo não resolve o seguinte', () => {
@@ -194,7 +212,7 @@ test('Mac mini: cada objetivo tem configuração que passa e outra que não', ()
     ssd: 256,
     rede: 2.5,
   });
-  assert.equal(precoMac(acertarMac({})), 10800);
+  assert.equal(precoMac(acertarMac({})), 10799);
   assert.equal(defeito(maquinaMac(acertarMac({}))), null);
   assert.equal(rodar(maquinaMac({ chip: 'm6', gb: 32, ssd: 512, rede: 2.5 }), MODELOS.m32).tps, 0);
 });

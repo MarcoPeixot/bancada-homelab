@@ -253,4 +253,60 @@ export default {
   'Fonte 850 W': '850 W power supply',
   'Fonte 1200 W': '1200 W power supply',
   'Fonte 1600 W': '1600 W power supply',
+  Clientes: 'Clients',
+  'Cada pessoa conta o problema dela com as próprias palavras. Descubra que máquina resolve, monte dentro do orçamento e aprenda uma novidade por pedido.':
+    'Each person describes the problem in their own words. Work out which machine solves it, build it within the budget and learn something new with every order.',
+  'O cardápio da padaria': "The bakery's menu",
+  '“Quero o cardápio no ar, para o bairro abrir no celular. E se o computador queimar, quero passar tudo para outro sem refazer nada.” Lia, da padaria.':
+    '“I want our menu online, so the neighborhood can open it on their phones. And if the computer dies, I want to move everything to another one without redoing it.” Lia, from the bakery.',
+  '“Abri no celular e apareceu na hora. Já mandei no grupo do bairro!” Lia':
+    '“I opened it on my phone and it came up right away. Already sent it to the neighborhood group!” Lia',
+  'Ele guarda o programa e tudo o que ele precisa em um pacote, a imagem. O pacote roda igual em qualquer máquina: se esta queimar, o mesmo site sobe em outra.':
+    'It packs the program and everything it needs into one bundle, the image. The bundle runs the same on any machine: if this one dies, the same site starts on another.',
+  'Ligado o dia inteiro': 'On all day long',
+  '“Quero guardar as senhas da oficina e saber quando algo sai do ar. Só que a conta de luz já está alta, e o lugar é uma prateleira.” Rui, da oficina.':
+    "“I want to keep the shop's passwords and know when something goes down. But the power bill is high already, and all I have is a shelf.” Rui, from the repair shop.",
+  '“Nem ouço ele ligado. E ninguém mais anota senha em papel.” Rui':
+    "“I can't even hear it running. And nobody writes passwords on paper anymore.” Rui",
+  'Em vez de decorar um comando comprido por programa, você descreve todos em um arquivo só. Um comando sobe tudo, e o arquivo serve de receita para a próxima máquina.':
+    'Instead of memorizing a long command per program, you describe them all in a single file. One command starts everything, and the file is the recipe for the next machine.',
+  'O monitor novo do Caio': "Caio's new monitor",
+  '“Comprei um monitor de 1440p e o jogo engasga. Quero tudo bonito e liso, mas não me venda peça à toa.” Caio, que joga toda noite.':
+    "“I bought a 1440p monitor and the game stutters. I want it pretty and smooth, but don't sell me parts I don't need.” Caio, who plays every night.",
+  '“Nossa, ficou liso. E ainda sobrou para o jogo!” Caio':
+    "“Wow, so smooth. And there's money left for the game!” Caio",
+  'Quadros por segundo': 'Frames per second',
+  'É quantas imagens a máquina desenha em um segundo. Resolução maior pesa na placa de vídeo, e o processador põe um teto. A máquina anda no ritmo do mais lento dos dois.':
+    'It is how many images the machine draws in one second. Higher resolution weighs on the graphics card, and the processor sets a ceiling. The machine runs at the pace of the slower one.',
+  'Quinze anos de fotos': 'Fifteen years of photos',
+  '“Quero ver minhas fotos fora de casa sem pagar iCloud. São uns 3 TB, e não posso perder nenhuma, nem se um disco queimar.” Téo, que viaja muito.':
+    "“I want to see my photos away from home without paying for iCloud. It's about 3 TB, and I can't lose a single one, even if a disk dies.” Téo, who travels a lot.",
+  '“Abri o álbum da rodoviária, no 4G. E estão na minha casa!” Téo':
+    "“I opened the album at the bus station, on 4G. And they're at my place!” Téo",
+  'Ele junta os seus aparelhos em uma rede particular e criptografada, onde quer que estejam. Você alcança o servidor de casa sem abrir nenhuma porta do roteador para a internet.':
+    'It joins your devices into a private, encrypted network, wherever they are. You reach the server at home without opening any router port to the internet.',
+  'Contratos que não saem daqui': 'Private contracts',
+  '“Quero um assistente que resuma contratos, mas nenhum pode sair do escritório. E não tenho paciência para ver texto pingando na tela.” Nina, do escritório.':
+    '“I want an assistant that sums up contracts, but none of them can leave the office. And I have no patience for text dripping onto the screen.” Nina, from the law office.',
+  '“Resumiu antes de eu pegar o café. E nada foi para a internet.” Nina':
+    '“It was done before I got my coffee. And nothing went to the internet.” Nina',
+  'Tokens por segundo': 'Tokens per second',
+  'O modelo escreve em pedacinhos de palavra, os tokens. Tokens por segundo é a velocidade da resposta. Veja no fim da conversa a linha "eval rate".':
+    'The model writes in little pieces of words, the tokens. Tokens per second is how fast it answers. Look for the "eval rate" line at the end of the chat.',
+  '29/12/2026': 'December 29, 2026',
+  'dois pentes avulsos': 'two single sticks',
+  'usado, já sem a memória e o disco': 'used, minus the memory and the disk',
+  'usado: estimativa a partir do modelo com i5': 'used: estimated from the i5 model',
+  'preço do 7020, já sem a memória e o disco': 'price of the 7020, minus the memory and the disk',
+  'já sem a memória e o disco': 'minus the memory and the disk',
+  'estava esgotado': 'it was sold out',
+  'preço da X870E, que a substituiu': 'price of the X870E, which replaced it',
+  'preço do 5600GT, o que ainda se acha': 'price of the 5600GT, the one still on sale',
+  'preço da RTX 5060 Ti de 16 GB, que a substituiu':
+    'price of the 16 GB RTX 5060 Ti, which replaced it',
+  'usada: estimativa pelos anúncios': 'used: estimated from the listings',
+  'mediana de 30 dias entre lojas': '30-day median across stores',
+  'estimativa para uma estante de aço': 'estimate for a steel shelf',
+  'estante estimada mais este switch': 'estimated shelf plus this switch',
+  'preço de uma de 500 W': 'price of a 500 W one',
 };

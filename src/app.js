@@ -34,8 +34,18 @@ import {
   slotPara,
   vram,
 } from './regras/montagem.js';
-import { REGIOES, TAMANHOS, avaliarNuvem, custoMes, maquinaVirtual } from './regras/nuvem.js';
+import {
+  DOLAR,
+  REGIOES,
+  TAMANHOS,
+  avaliarNuvem,
+  custoMes,
+  discoMes,
+  horaDe,
+  maquinaVirtual,
+} from './regras/nuvem.js';
 import { PECAS, peca } from './regras/pecas.js';
+import { DATA_PRECOS, PRECOS } from './regras/precos.js';
 import { PESO, emSilencio, silenciar, tocar } from './som.js';
 import { criarCaderno } from './telas/caderno/caderno.js';
 import { PAGINAS } from './telas/caderno/paginas.js';
@@ -64,7 +74,7 @@ const objetivos = [
 
 const achar = id => objetivos.find(x => x.id === id);
 let missao = achar('ia8');
-let trilha = 'jogos';
+let trilha = 'clientes';
 let montagem = {};
 let vm = { ...VM };
 let mac = { ...MAC };
@@ -206,7 +216,7 @@ function arrumarCena() {
   cena.modo(vitrine);
   cena.ligar(nome !== 'jogo' && nome !== 'extra');
   abrirMac(nome === 'mac' && macAberto);
-  cena.colorir(vitrine || missao.trilha === 'jogos');
+  cena.colorir(vitrine || !!missao.tela);
   if (vitrine) {
     cena.sincronizar(
       VITRINE,
@@ -341,7 +351,7 @@ function abrirLinux(reaberta) {
         ? diz('Mudar a máquina')
         : diz('Mexer nas peças');
   $('fim-texto').textContent =
-    (FIM[missao.trilha] ?? '') +
+    (missao.fim ?? FIM[missao.trilha] ?? '') +
     (!meta().length
       ? ''
       : meta().every(i => i.ok)
@@ -435,6 +445,12 @@ function listaCabos() {
   );
 }
 
+/** Onde o preço da peça foi visto, e o que ele tem de diferente. */
+function origemDoPreco({ id }) {
+  const { loja, url, nota } = PRECOS[id];
+  return `<p class="origem">${url ? `<a id="preco-${id}" href="${url}" target="_blank" rel="noopener">${diz`Ver preço: ${loja}`}</a>` : ''}${nota ? ` <span>${nota}</span>` : ''}</p>`;
+}
+
 function desenhar() {
   const foco = document.activeElement?.id;
   const gasto = preco(montagem);
@@ -485,7 +501,8 @@ function desenhar() {
   $('pecas').innerHTML =
     aba === 'cabos'
       ? listaCabos()
-      : postas
+      : diz`<p class="referencia">Preços de referência, à vista, vistos em ${DATA_PRECOS}. O link mostra o de hoje.</p>` +
+        postas
           .map(
             ([slot, p]) =>
               `<div class="posta">${foto(p)}<b>${p.nome}${aba === 'disco' ? (slot === 'disco' ? diz(', sistema') : diz(', dados')) : ''}</b>${p.tipo === 'gabinete' || p.fixo ? '' : diz`<button id="tirar-${slot}" data-tirar="${slot}" aria-label="Remover ${p.nome}">Remover</button>`}</div>`,
@@ -494,7 +511,7 @@ function desenhar() {
         PECAS.filter(p => p.tipo === aba && serve(p) && (repete || p !== montagem[aba]))
           .map(
             p =>
-              `<button class="peca" id="peca-${p.id}" data-peca="${p.id}" aria-pressed="${mao === p}">${foto(p)}<b>${p.nome}</b><span class="preco">${reais(p.preco)}</span><small>${FICHA[p.tipo](p)}</small></button>`,
+              `<div class="oferta"><button class="peca" id="peca-${p.id}" data-peca="${p.id}" aria-pressed="${mao === p}">${foto(p)}<b>${p.nome}</b><span class="preco">${reais(p.preco)}</span><small>${FICHA[p.tipo](p)}</small></button>${origemDoPreco(p)}</div>`,
           )
           .join('');
   $('ligar').disabled = ocupado;
@@ -782,7 +799,9 @@ function mostrarResultado() {
   $('veredito').textContent = livre
     ? diz('Máquina ligada')
     : itens.every(i => i.ok)
-      ? diz('Objetivo cumprido')
+      ? missao.cliente
+        ? diz`${missao.cliente} aprovou a máquina`
+        : diz('Objetivo cumprido')
       : diz('Ligou, mas ainda não cumpre o objetivo');
   $('itens').innerHTML = itensDe(itens);
   $('barras').innerHTML = (jogos ? barrasJogos() : '') + (ia ? barrasIA() : '');
@@ -800,7 +819,7 @@ function mostrarResultado() {
         )
       : '') +
     (alvo?.tps ? diz(' A resposta acima é um texto pronto, escrito no ritmo calculado.') : '') +
-    diz(' Os preços são valores do simulador, não cotação.');
+    diz` Os preços são de referência, vistos em lojas em ${DATA_PRECOS}.`;
   $('ir-linux').textContent = sistema() ? diz('Abrir o terminal') : diz('Instalar o Linux');
   $('resultado').showModal();
   $('resultado').scrollTop = 0;
@@ -828,19 +847,11 @@ function escrever(tps) {
 
 // ---- nuvem
 const opcao = (nome, id, titulo, nota, preco) =>
-  `<label class="op"><input type="radio" name="${nome}" value="${id}"><b>${titulo}</b><small>${preco}</small><small>${nota}</small></label>`;
+  `<label class="op"><input type="radio" name="${nome}" value="${id}"><b>${titulo}</b><small class="custo">${preco}</small><small>${nota}</small></label>`;
 
 $('vm-regiao').insertAdjacentHTML(
   'beforeend',
-  REGIOES.map(r =>
-    opcao(
-      'regiao',
-      r.id,
-      r.nome,
-      diz`${r.ms} ms até o Brasil`,
-      r.fator === 1 ? diz('preço base') : `+${num((r.fator - 1) * 100)}%`,
-    ),
-  ).join(''),
+  REGIOES.map(r => opcao('regiao', r.id, r.nome, diz`${r.ms} ms até o Brasil`, '')).join(''),
 );
 
 $('vm-tamanho').insertAdjacentHTML(
@@ -851,9 +862,14 @@ $('vm-tamanho').insertAdjacentHTML(
       t.id,
       t.nome,
       `${t.nucleos} vCPUs, ${t.gb} GB${t.gpu ? diz`, ${t.gpu.vram} GB de VRAM` : ''}`,
-      `${dinheiro(t.hora)}/h`,
+      '',
     ),
   ).join(''),
+);
+
+$('painel').insertAdjacentHTML(
+  'beforeend',
+  diz`<p class="referencia">Preços de tabela da <a href="https://aws.amazon.com/ec2/pricing/on-demand/" target="_blank" rel="noopener">AWS</a> em ${DATA_PRECOS}, com o dólar a ${dinheiro(DOLAR)} e sem impostos. A A100 é do <a href="https://cloud.google.com/products/compute/pricing/accelerator-optimized" target="_blank" rel="noopener">Google Cloud</a>, e fora dos Estados Unidos o preço dela é estimado.</p>`,
 );
 
 $('vm-portas').innerHTML = [
@@ -871,8 +887,15 @@ $('vm-distro').innerHTML = Object.entries(DISTROS)
 function desenharNuvem() {
   const f = $('painel').elements;
   const t = TAMANHOS.find(x => x.id === vm.tamanho);
+  const r = REGIOES.find(x => x.id === vm.regiao);
   f.regiao.value = vm.regiao;
   f.tamanho.value = vm.tamanho;
+  // cada região tem o seu preço por tamanho, então os dois lados mudam juntos
+  const custo = (c, hora) => {
+    c.closest('label').querySelector('.custo').textContent = `${dinheiro(hora)}/h`;
+  };
+  REGIOES.forEach((x, i) => custo(f.regiao[i], horaDe(t, x)));
+  TAMANHOS.forEach((x, i) => custo(f.tamanho[i], horaDe(x, r)));
   f.horas.value = vm.horas;
   f.disco.min = linux?.distro === vm.distro ? linux.discoGB : 10;
   f.disco.value = vm.disco;
@@ -883,7 +906,7 @@ function desenharNuvem() {
   $('vm-horas-v').textContent = diz`${vm.horas} h por dia`;
   $('conta-valor').textContent = diz`${reais(custoMes(vm))} por mês`;
   $('conta-texto').textContent =
-    diz`${dinheiro(t.hora * REGIOES.find(r => r.id === vm.regiao).fator)} por hora ligada, mais ${reais(vm.disco * 0.5)} do disco, que é cobrado mesmo com a máquina desligada.`;
+    diz`${dinheiro(horaDe(t, r))} por hora ligada, mais ${reais(discoMes(vm))} do disco, que é cobrado mesmo com a máquina desligada.`;
   $('conta-itens').innerHTML = itensDe(avaliarNuvem(vm, missao));
   $('criar-vm').textContent = !linux
     ? diz('Criar máquina')
@@ -977,7 +1000,8 @@ function desenharMac() {
     escolhasMac('rede', diz('Rede'), [
       [2.5, '2,5 Gb/s', diz('mais que o roteador da maioria das casas'), mais(0)],
       [10, '10 Gb/s', diz('para quem tem um servidor de arquivos'), mais(extraMac.rede(10))],
-    ]);
+    ]) +
+    diz`<p class="referencia">O preço de partida de cada chip é o da <a href="https://www.apple.com/br/shop/buy-mac/mac-mini" target="_blank" rel="noopener">loja da Apple</a> em ${DATA_PRECOS}. O que cada opção acrescenta é estimativa.</p>`;
   for (const [n, v] of Object.entries(mac)) $('loja-mac').elements[n].value = v;
   if (foco) {
     $('loja-mac')
@@ -1030,14 +1054,23 @@ const sugerirDocker = m => {
 };
 
 const escolhas = m => ({
-  docker: m.docker !== undefined && $('op-docker').value === 'com',
+  // quem escolhe o jeito do cliente é o pedido, não o menu
+  docker: m.cliente ? !!m.docker : m.docker !== undefined && $('op-docker').value === 'com',
   cabos: $('op-cabos').value === 'mao' ? [] : null,
 });
 
 function mostrarTrilha(t) {
   trilha = t;
   $('modo-cabos').hidden = ['mini', 'nuvem', 'aws', 'hardware', 'conserto'].includes(t);
-  $('modo-docker').hidden = ['mini', 'jogos', 'aws', 'cluster', 'hardware', 'conserto'].includes(t);
+  $('modo-docker').hidden = [
+    'clientes',
+    'mini',
+    'jogos',
+    'aws',
+    'cluster',
+    'hardware',
+    'conserto',
+  ].includes(t);
   $('modo-filtro').hidden = t !== 'conserto';
   const lista = daTrilha(t);
   const prontos = feitos();
@@ -1066,11 +1099,13 @@ function mostrarTrilha(t) {
               : '')) ??
     (m.mes ? diz`até ${reais(m.mes)} por mês` : diz`até ${reais(m.orcamento)}`);
   const alvo = m =>
-    m.modelo
-      ? diz` Meta: ${MODELOS[m.modelo].nome} a ${m.tps} tokens por segundo.`
-      : m.tela
-        ? diz` Meta: ${m.fps} quadros por segundo em ${m.tela}.`
-        : '';
+    m.ensina
+      ? diz` Você aprende: ${m.ensina.nome}.`
+      : m.modelo
+        ? diz` Meta: ${MODELOS[m.modelo].nome} a ${m.tps} tokens por segundo.`
+        : m.tela
+          ? diz` Meta: ${m.fps} quadros por segundo em ${m.tela}.`
+          : '';
   $('missoes').innerHTML = lista
     .map(
       m =>
@@ -1122,9 +1157,11 @@ function comecar(m, d = {}) {
   recado(
     (Object.keys(montagem).length > 1
       ? diz('Montagem de volta como você deixou.')
-      : missao.watts
-        ? diz('Este objetivo pede pouca energia. Troque a torre por um mini PC na aba Gabinete.')
-        : diz('O gabinete está aberto e vazio.')) +
+      : missao.cliente
+        ? missao.resumo
+        : missao.watts
+          ? diz('Este objetivo pede pouca energia. Troque a torre por um mini PC na aba Gabinete.')
+          : diz('O gabinete está aberto e vazio.')) +
       diz(' Escolha uma peça da lista. Arraste a bancada para girar.'),
   );
   desenhar();

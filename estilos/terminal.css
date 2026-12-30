@@ -366,6 +366,12 @@
   background: #fff;
   color: var(--tinta);
 }
+#onde {
+  background: #fff;
+  color: var(--tinta);
+  font-size: 15px;
+  white-space: nowrap;
+}
 #pagina {
   background: #fff;
   color: var(--tinta);
@@ -832,6 +838,27 @@
 }
 #passo-url {
   background: var(--amarelo);
+}
+#passos .atual .no-caderno {
+  margin-top: 6px;
+}
+/* a novidade de um pedido de cliente, como um bilhete colado */
+.aula {
+  margin-top: 12px;
+  padding: 12px 14px 6px;
+  border-radius: 4px;
+  background: #fff0a3;
+  box-shadow: 0 2px 6px rgba(14, 28, 47, 0.18);
+}
+.aula h4 {
+  margin: 0;
+  font:
+    700 18px/1.2 'Saira Semi Condensed',
+    'Arial Narrow',
+    sans-serif;
+}
+#passos .atual .aula p {
+  margin: 6px 0 2px;
 }
 #pistas {
   display: grid;
