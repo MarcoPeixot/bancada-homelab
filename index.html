@@ -37,6 +37,14 @@
     <script>
       // quem escolheu inglês não vê o português piscar, e quem trocou no meio da partida não vê o início
       try {
+        // ?lang=en ou ?lang=pt escolhe o idioma e sai do endereço, para o botão de troca continuar valendo
+        const url = new URL(location.href);
+        const lang = url.searchParams.get('lang');
+        if (lang === 'en' || lang === 'pt') {
+          localStorage.setItem('bancada-idioma', lang);
+          url.searchParams.delete('lang');
+          history.replaceState(null, '', url);
+        }
         if (
           localStorage.getItem('bancada-idioma') === 'en' ||
           sessionStorage.getItem('bancada-ponto')

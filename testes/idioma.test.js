@@ -3,6 +3,7 @@ import './ingles.js';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
 import { LOCAL, diz } from '../src/idioma.js';
 import EN from '../src/idiomas/en.js';
 
@@ -97,4 +98,30 @@ test('diz troca o idioma e encaixa os valores', () => {
   assert.equal(diz`${3} de ${8}`, '3 of 8');
   assert.equal(diz('texto sem tradução'), 'texto sem tradução');
   assert.equal((1234.5).toLocaleString(LOCAL), '1,234.5');
+});
+
+test('o endereço com ?lang escolhe o idioma uma vez e fica limpo', () => {
+  const codigo = ler('index.html').match(/<script>([^]*?bancada-idioma[^]*?)<\/script>/)[1];
+  const abrir = (busca, antes) => {
+    const guardado = { 'bancada-idioma': antes };
+    const classes = [];
+    let endereco = `https://exemplo.test/${busca}`;
+    runInNewContext(codigo, {
+      URL,
+      location: { href: endereco },
+      history: { replaceState: (_, __, url) => (endereco = String(url)) },
+      localStorage: { getItem: c => guardado[c] ?? null, setItem: (c, v) => (guardado[c] = v) },
+      sessionStorage: { getItem: () => null },
+      document: { documentElement: { classList: { add: c => classes.push(c) } } },
+    });
+    return [guardado['bancada-idioma'], endereco, classes.length];
+  };
+  assert.deepEqual(abrir('?lang=en&utm_source=x#a'), [
+    'en',
+    'https://exemplo.test/?utm_source=x#a',
+    1,
+  ]);
+  assert.deepEqual(abrir('?lang=pt', 'en'), ['pt', 'https://exemplo.test/', 0]);
+  assert.deepEqual(abrir('?lang=fr', 'en'), ['en', 'https://exemplo.test/?lang=fr', 1]);
+  assert.deepEqual(abrir(''), [undefined, 'https://exemplo.test/', 0]);
 });

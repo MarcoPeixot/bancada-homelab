@@ -2,7 +2,7 @@
 
 Um simulador 3D para aprender a montar computadores e usar Linux, direto no navegador. Você escolhe as peças, liga os cabos, instala o sistema e usa o terminal até a IA, o site ou o cluster responder. Dá para errar sem queimar uma placa nem derrubar um site de verdade.
 
-**[Abrir o simulador](https://bancada-homelab.vercel.app)** · [In English](#in-english)
+**[Abrir o simulador](https://bancada-homelab.vercel.app)** · [Open in English](https://bancada-homelab.vercel.app/?lang=en) · [About, in English](#in-english)
 
 ![Torre aberta na bancada, com duas placas de vídeo e a lista de peças ao lado](docs/bancada.jpg)
 
@@ -73,7 +73,7 @@ Marcas e nomes de produtos pertencem aos seus donos. O projeto não tem ligaçã
 
 **Homelab Workbench** is a 3D simulator for learning to build computers and use Linux, right in the browser. Pick the parts, connect the cables, install the system and use the terminal until the AI, the website or the cluster answers.
 
-The interface opens in Portuguese: press **English** on the start screen to switch. To run it locally, serve the folder with `python3 -m http.server 4173` and open <http://localhost:4173>. You need an internet connection: three.js and the fonts come from outside servers, and offline use is not supported. To test, run `npm test` (Node 22 or newer). It covers the assembly rules, the terminal commands and the step-by-step guides in both languages, and checks that texts marked with `diz` or written in `index.html` have an English version with the same values. It can't see a text that nobody marked, does not judge the translation and does not open the page. The code and its comments are in Portuguese, and [CONTRIBUTING.md](CONTRIBUTING.md#in-english) has a short guide in English.
+**[Open the simulator in English](https://bancada-homelab.vercel.app/?lang=en)**. Without `?lang=en` it opens in Portuguese, and you can switch on any screen. To run it locally, serve the folder with `python3 -m http.server 4173` and open <http://localhost:4173>. You need an internet connection: three.js and the fonts come from outside servers, and offline use is not supported. To test, run `npm test` (Node 22 or newer). It covers the assembly rules, the terminal commands and the step-by-step guides in both languages, and checks that texts marked with `diz` or written in `index.html` have an English version with the same values. It can't see a text that nobody marked, does not judge the translation and does not open the page. The code and its comments are in Portuguese, and [CONTRIBUTING.md](CONTRIBUTING.md#in-english) has a short guide in English.
 
 Information sources, and what still has no reference, are listed in [FONTES.md](FONTES.md) (in Portuguese, with a short note in English).
 
